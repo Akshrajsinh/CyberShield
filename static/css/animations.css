@@ -1,0 +1,42 @@
+/* Small, purposeful motion: celebratory + state-change feedback only.
+   (Kept separate from style.css so it's easy to disable/trim for low-end
+   lab PCs -- just remove the <link> tag in layouts/base.html.) */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp .35s ease both; }
+
+@keyframes popIn {
+  0% { transform: scale(.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.pop-in { animation: popIn .4s cubic-bezier(.34,1.56,.64,1) both; }
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(34,211,238,0); }
+}
+.pulse-glow { animation: pulseGlow 1.8s infinite; }
+
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(540deg); opacity: 0; }
+}
+.confetti-piece {
+  position: fixed; top: -10px; z-index: 300; pointer-events: none;
+  width: 8px; height: 14px; border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 37%, var(--bg-card) 63%);
+  background-size: 400% 100%;
+  animation: skeletonShine 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes skeletonShine { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }

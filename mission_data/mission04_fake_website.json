@@ -1,0 +1,111 @@
+{
+  "id": 4,
+  "title": "The Fake Shopping Website",
+  "category": "Fake Website Identification",
+  "difficulty": "Intermediate",
+  "briefing": "A shopper found a 'mega sale' ad for branded shoes at 80% off and paid online -- but no product ever arrived, and the website disappeared days later. Examine the website evidence to learn how to spot a fake e-commerce site before paying.",
+  "complainant": {
+    "name": "Karan Mehta",
+    "statement": "I saw an Instagram ad for branded shoes at 80% off and the website looked legit, so I paid ₹2,499 online. The order confirmation email never came properly, and now the website doesn't even load. I think I got scammed."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "website",
+      "label": "Website Address Bar",
+      "icon": "🌐",
+      "fields": {
+        "url": "http://[[no_https::www.]]nikee-megasale-offers.[[suspicious_tld::in.net]]/deal",
+        "notes": "[[no_padlock::No padlock / 'Not Secure' warning shown by the browser.]]"
+      },
+      "clues": [
+        {"id": "no_https", "correct": true, "points": 10, "explanation": "The site uses plain HTTP, not HTTPS -- legitimate e-commerce sites always encrypt payment pages with HTTPS (look for the padlock icon)."},
+        {"id": "suspicious_tld", "correct": true, "points": 15, "explanation": "Unusual domain combinations like '.in.net' attached to a brand name are a common trick used by scam sites mimicking real brands (the real brand is 'Nike', not 'nikee')."},
+        {"id": "no_padlock", "correct": true, "points": 10, "explanation": "A missing padlock / 'Not Secure' warning means your payment details are not encrypted in transit -- never enter card details on such a page."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "website",
+      "label": "Page Content",
+      "icon": "🛍️",
+      "fields": {
+        "page_text": "MEGA SALE: All Shoes 80% OFF — Today Only!\n[[fake_countdown::Countdown timer resets to 24 hours every time the page is refreshed.]]\n[[no_contact::No physical address, GST number, or working customer care number listed anywhere on the site.]]\n[[fake_reviews::All 5-star reviews use stock photos and were posted on the exact same date.]]\n[[blurry_logo::Brand logo image is low-resolution and slightly stretched/distorted.]]"
+      },
+      "clues": [
+        {"id": "fake_countdown", "correct": true, "points": 10, "explanation": "A countdown that resets every time you refresh is a manufactured urgency trick -- it isn't a real limited-time offer."},
+        {"id": "no_contact", "correct": true, "points": 15, "explanation": "Legitimate businesses in India must display GST details and verifiable contact information. Missing these is a major red flag."},
+        {"id": "fake_reviews", "correct": true, "points": 10, "explanation": "Reviews using stock photos posted all on one date are almost always fabricated to build false trust quickly."},
+        {"id": "blurry_logo", "correct": true, "points": 5, "explanation": "Low-quality, stretched logos suggest the site quickly copy-pasted brand assets without authorisation -- real brands have polished, official assets."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "transaction",
+      "label": "Order & Payment Record",
+      "icon": "🧾",
+      "fields": {
+        "lines": [
+          "Payment of ₹2,499 processed by a [[third_party_gateway::generic/unbranded payment gateway, not a recognised provider like Razorpay or PayU shown clearly]]",
+          "[[no_order_email::No proper order confirmation email with an order ID, invoice, or tracking number was ever received]]",
+          "Website became completely unreachable 6 days after the payment"
+        ]
+      },
+      "clues": [
+        {"id": "third_party_gateway", "correct": true, "points": 10, "explanation": "Legitimate stores clearly display trusted, recognisable payment gateway logos. An unfamiliar or generic checkout page is a warning sign."},
+        {"id": "no_order_email", "correct": true, "points": 10, "explanation": "A real order always generates a proper invoice/order ID. No confirmation email is a strong sign no real order was ever processed."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "An anonymous scam storefront, registered just days before the ad campaign began and taken offline shortly after collecting enough payments -- a 'hit and run' fake e-commerce operation.",
+    "method": "A fake shopping website mimicking a real brand, promoted via social media ads, using fabricated urgency/reviews to drive quick payments with no intention of shipping any product."
+  },
+  "quiz": [
+    {
+      "q": "What does a missing HTTPS padlock on a checkout page tell you?",
+      "options": ["The site loads faster", "Your payment details may not be encrypted -- it's unsafe to pay here", "The site is mobile-friendly", "Nothing important"],
+      "answer": 1,
+      "explain": "HTTPS encrypts data in transit. Without it (or with a 'Not Secure' warning), your card/payment details could be intercepted."
+    },
+    {
+      "q": "Why is a countdown timer that resets on every page refresh suspicious?",
+      "options": ["It proves the sale is genuinely limited", "It's a manufactured urgency trick, not a real deadline", "It means the site is well designed", "It's required by e-commerce law"],
+      "answer": 1,
+      "explain": "A resetting countdown is fake urgency meant to rush you into paying before you can think it through."
+    },
+    {
+      "q": "What legitimate business information should a real Indian e-commerce site display?",
+      "options": ["Only a logo", "GST number, physical address, and working customer support contact", "Just a phone wallpaper", "Nothing is required"],
+      "answer": 1,
+      "explain": "Legitimate Indian businesses are required to display GST details and verifiable contact information -- their absence is a major red flag."
+    },
+    {
+      "q": "What's the safest way to verify if a 'too good to be true' deal is real?",
+      "options": ["Pay quickly before the deal ends", "Check the brand's OFFICIAL website/app directly and search independent reviews", "Trust the countdown timer", "Ask the website's own chatbot"],
+      "answer": 1,
+      "explain": "Always cross-check unusually good deals directly with the official brand channel and search for independent (non-site) reviews."
+    },
+    {
+      "q": "After paying a fake shopping site that later disappeared, what should Karan do?",
+      "options": ["Nothing can be done", "Dispute the charge with his bank/card issuer and report it on cybercrime.gov.in or 1930", "Wait and hope for a refund", "Pay again on a 'discount' follow-up offer"],
+      "answer": 1,
+      "explain": "Disputing the transaction with the bank/card network and filing a formal cybercrime report gives the best chance of recovering funds and helps authorities track the scam."
+    }
+  ],
+  "learning": {
+    "what_happened": "Karan paid a fake shopping website mimicking a real shoe brand, lured by a steep discount and fake urgency. The site had no real contact details, fabricated reviews, and no working payment confirmation -- it disappeared after collecting enough victim payments.",
+    "why": "Fake shopping sites exploit excitement over a 'deal' and use manufactured urgency, fake social proof (reviews), and brand mimicry to bypass careful scrutiny before payment.",
+    "prevention": [
+      "Check for HTTPS (padlock icon) before entering any payment information.",
+      "Verify unusually steep discounts directly on the brand's official website or app.",
+      "Look for GST number, physical address, and real customer support contact.",
+      "Search the site name plus 'scam' or 'reviews' before paying."
+    ],
+    "best_practices": [
+      "Prefer well-known marketplaces or the brand's own verified channels for online shopping.",
+      "Use a credit card or payment method with strong fraud-dispute protections for online purchases.",
+      "Be extra cautious of deals discovered through social media ads from unfamiliar pages."
+    ]
+  }
+}

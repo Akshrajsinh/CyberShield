@@ -1,0 +1,54 @@
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <span class="shield-icon">🛡️</span>
+    <span>CyberShield
+      <span class="tag">Investigation Simulator</span>
+    </span>
+  </div>
+
+  <a class="nav-link {{ 'active' if request.endpoint == 'dashboard.home' }}" href="{{ url_for('dashboard.home') }}">
+    <span class="icon">🏠</span> Dashboard
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint in ['missions.mission_list','missions.mission_details','investigation.play'] }}" href="{{ url_for('missions.mission_list') }}">
+    <span class="icon">🗂️</span> Start Investigation
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint == 'learning.academy' }}" href="{{ url_for('learning.academy') }}">
+    <span class="icon">🎓</span> Training Academy
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint == 'lab.home' }}" href="{{ url_for('lab.home') }}">
+    <span class="icon">🧪</span> Cyber Lab
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint == 'chatbot.view' }}" href="{{ url_for('chatbot.view') }}">
+    <span class="icon">🤖</span> Cyber Buddy
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint == 'leaderboard.view' }}" href="{{ url_for('leaderboard.view') }}">
+    <span class="icon">🏅</span> Leaderboard
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint == 'achievements.view' }}" href="{{ url_for('achievements.view') }}">
+    <span class="icon">🎖️</span> Achievements
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint == 'certificate.list_certificates' }}" href="{{ url_for('certificate.list_certificates') }}">
+    <span class="icon">📜</span> Certificates
+  </a>
+
+  <div class="sidebar-section-label">Account</div>
+  <a class="nav-link {{ 'active' if request.endpoint == 'dashboard.profile' }}" href="{{ url_for('dashboard.profile') }}">
+    <span class="icon">👤</span> Profile
+  </a>
+  <a class="nav-link {{ 'active' if request.endpoint == 'dashboard.settings' }}" href="{{ url_for('dashboard.settings') }}">
+    <span class="icon">⚙️</span> Settings
+  </a>
+  {% if current_user.is_admin_user %}
+  <a class="nav-link {{ 'active' if request.endpoint == 'admin.dashboard' }}" href="{{ url_for('admin.dashboard') }}">
+    <span class="icon">🛠️</span> Admin
+  </a>
+  {% endif %}
+  <a class="nav-link" href="{{ url_for('auth.logout') }}">
+    <span class="icon">🚪</span> Logout
+  </a>
+
+  <div class="sidebar-footer">
+    CyberShield v1.0<br>
+    “Learn Cyber Security by Solving Real Digital Crimes.”
+  </div>
+</aside>

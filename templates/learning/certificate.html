@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+{% block title %}Certificates{% endblock %}
+{% block content %}
+
+<h1 class="mb-8">📜 My Certificates</h1>
+<p class="muted mb-24">Every certificate you've earned in CyberShield, ready to download as a PDF.</p>
+
+{% if certificates %}
+<div class="grid grid-cols-3">
+  {% for c in certificates %}
+  <div class="card fade-in-up text-center">
+    <div style="font-size:2rem;">{{ "🏆" if c.certificate_type == "master" else "📜" }}</div>
+    <h3 class="mt-8 mb-8">{{ "Master Certificate" if c.certificate_type == "master" else "Mission " + (c.mission_id|string) + " Certificate" }}</h3>
+    <p class="muted mono" style="font-size:0.76rem;">{{ c.serial_number }}</p>
+    <p class="muted" style="font-size:0.8rem;">Issued {{ c.issued_at|fmt_datetime }}</p>
+    <a href="{{ url_for('certificate.download', cert_id=c.id) }}" class="btn btn-gold btn-sm mt-16">⬇ Download PDF</a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="icon">📜</div>
+  <h3>No certificates yet</h3>
+  <p>Complete a mission with 50%+ accuracy to earn your first certificate.</p>
+  <a href="{{ url_for('missions.mission_list') }}" class="btn btn-primary mt-16">Start Investigating</a>
+</div>
+{% endif %}
+
+{% endblock %}

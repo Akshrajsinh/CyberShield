@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+{% block title %}System Error{% endblock %}
+{% block content %}
+<div class="empty-state fade-in-up">
+  <div class="icon">⚠️</div>
+  <h2>500 — System Malfunction</h2>
+  <p class="muted">Something went wrong on our end. Our forensic team has been notified.</p>
+  <a class="btn btn-primary mt-16" href="{{ url_for('dashboard.home') }}">Back to Headquarters</a>
+</div>
+{% endblock %}
+{% block guest_content %}
+<div class="auth-wrap">
+  <div class="card auth-card text-center">
+    <h2>500</h2><p class="muted">Something went wrong.</p>
+    <a class="btn btn-primary mt-16" href="{{ url_for('auth.login') }}">Back to Login</a>
+  </div>
+</div>
+{% endblock %}

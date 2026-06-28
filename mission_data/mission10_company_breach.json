@@ -1,0 +1,107 @@
+{
+  "id": 10,
+  "title": "The Company Data Leak",
+  "category": "Digital Forensics",
+  "difficulty": "Advanced",
+  "briefing": "A mid-sized HR tech company discovered that a database containing thousands of customer records was being sold online. Investigate the security logs to determine how the breach occurred and who was responsible.",
+  "complainant": {
+    "name": "Rajeev Pillai (CTO, NimbusHR Pvt. Ltd.)",
+    "statement": "We received a tip that our customer database -- emails, phone numbers, and partial payment info -- is being sold on a forum. We need to find out how this happened and how big the damage is."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "network",
+      "label": "Server Access Logs",
+      "icon": "🖥️",
+      "fields": {
+        "log": "[[exposed_db::A database backup file was found publicly accessible at a predictable URL (e.g. /backups/db_2026.sql) with no authentication required.]]\nFile was indexed by search engines 3 weeks ago.\n[[no_monitoring::No alerting/monitoring was configured to detect unusual large file downloads from the server.]]"
+      },
+      "clues": [
+        {"id": "exposed_db", "correct": true, "points": 20, "explanation": "An unauthenticated, publicly accessible backup file at a guessable URL is a severe misconfiguration -- this is how the attacker most likely obtained the data, with no 'hacking' skill required at all."},
+        {"id": "no_monitoring", "correct": true, "points": 10, "explanation": "Without monitoring/alerting for unusual access patterns (like large downloads), breaches like this can go undetected for weeks."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "network",
+      "label": "Employee Account Activity",
+      "icon": "👤",
+      "fields": {
+        "log": "[[shared_credentials::3 employees were found to be sharing one generic admin login ('admin/admin123') instead of individual accounts.]]\n[[old_employee::An ex-employee's account, who left the company 4 months ago, was still active and had not been disabled.]]"
+      },
+      "clues": [
+        {"id": "shared_credentials", "correct": true, "points": 15, "explanation": "Shared, weak admin credentials make it impossible to track who did what, and a single leaked password compromises multiple systems at once."},
+        {"id": "old_employee", "correct": true, "points": 15, "explanation": "Failing to immediately deactivate accounts when employees leave is a common (and serious) access-control failure that attackers (or disgruntled ex-staff) can exploit."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "social",
+      "label": "Dark Web Forum Listing",
+      "icon": "🕸️",
+      "fields": {
+        "messages": [
+          "[[listing_details::Listing advertises '50,000 NimbusHR customer records -- emails, phones, partial card data' for sale in cryptocurrency.]]",
+          "[[sample_data::A small free 'sample' of 50 records was posted to prove the data is genuine -- and it matched real NimbusHR customer records.]]",
+          "Seller account was created 1 week before the listing, with no other prior activity."
+        ]
+      },
+      "clues": [
+        {"id": "listing_details", "correct": true, "points": 10, "explanation": "Confirms both the scale of the breach and that partial payment data was exposed -- raising the severity and required regulatory response."},
+        {"id": "sample_data", "correct": true, "points": 10, "explanation": "A verifiable sample matching real customer records confirms this is a genuine breach, not an empty extortion bluff."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "Unconfirmed -- the publicly exposed backup file means the data could have been found by any opportunistic scanner/bot, not necessarily a skilled targeted attacker. The seller's forum account is newly created with no other footprint.",
+    "method": "Exploitation of a misconfigured, unauthenticated, publicly accessible database backup file -- compounded by poor access control (shared admin credentials, inactive ex-employee accounts)."
+  },
+  "quiz": [
+    {
+      "q": "What was the most likely root cause of this breach?",
+      "options": ["A sophisticated zero-day exploit", "A misconfigured, publicly accessible database backup file requiring no authentication", "A physical break-in", "A natural disaster"],
+      "answer": 1,
+      "explain": "Many real-world data breaches stem from simple misconfigurations -- like an exposed backup file -- rather than advanced hacking techniques."
+    },
+    {
+      "q": "Why is sharing one generic admin login among multiple employees risky?",
+      "options": ["It's more convenient", "It makes it impossible to track individual actions and means one leaked password compromises everyone's access", "It saves the company money", "It has no real downside"],
+      "answer": 1,
+      "explain": "Individual accounts with proper access control allow accountability and limit the blast radius if one credential is compromised."
+    },
+    {
+      "q": "What should happen immediately when an employee leaves a company?",
+      "options": ["Nothing, their account can stay active", "Their account access should be promptly disabled/revoked", "Their account should be given to a new hire", "Wait until the next audit"],
+      "answer": 1,
+      "explain": "Prompt deactivation of departing employees' access is a basic but critical security practice -- delays create unnecessary risk."
+    },
+    {
+      "q": "Why did the 'sample data' posted on the forum matter to investigators?",
+      "options": ["It proved the seller's writing skill", "It confirmed the breach was real by matching genuine customer records", "It was used for marketing", "It has no investigative value"],
+      "answer": 1,
+      "explain": "A verifiable, matching data sample proves authenticity, which is important for assessing the true scope and severity of a breach."
+    },
+    {
+      "q": "What should NimbusHR do once a data breach involving customer data is confirmed?",
+      "options": ["Say nothing and hope no one notices", "Notify affected customers and relevant regulators, secure the exposed system, and investigate the full scope", "Blame the customers", "Delete all logs immediately"],
+      "answer": 1,
+      "explain": "Responsible breach response includes prompt notification, securing the vulnerability, and full investigation -- required under most data protection regulations and basic ethical practice."
+    }
+  ],
+  "learning": {
+    "what_happened": "NimbusHR's customer database was exposed via an unauthenticated, publicly accessible backup file, compounded by weak access controls (shared admin logins, inactive ex-employee accounts). The data was eventually found and sold on a dark web forum.",
+    "why": "Many serious breaches result not from sophisticated attacks but from basic misconfigurations and poor access hygiene that go unnoticed without proper monitoring and audits.",
+    "prevention": [
+      "Never expose database backups or sensitive files without authentication, even 'temporarily'.",
+      "Enforce individual accounts with strong, unique credentials -- never shared generic logins.",
+      "Immediately disable access for employees who leave the organisation.",
+      "Implement monitoring/alerting for unusual access patterns and large data downloads."
+    ],
+    "best_practices": [
+      "Conduct regular security audits and penetration testing on infrastructure.",
+      "Encrypt sensitive data at rest, so even exposed files are harder to misuse.",
+      "Have an incident response plan ready, including customer notification and regulator reporting procedures."
+    ]
+  }
+}

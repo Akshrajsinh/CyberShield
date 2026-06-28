@@ -1,0 +1,112 @@
+{
+  "id": 9,
+  "title": "The Fake Crypto Exchange",
+  "category": "Cryptocurrency Scams",
+  "difficulty": "Advanced",
+  "briefing": "An investor moved his savings into a 'high-return' crypto trading platform recommended by an online acquaintance. After his balance appeared to grow rapidly, he tried to withdraw -- and discovered the entire platform, and his acquaintance, had disappeared. Trace the wallet activity to understand the scam.",
+  "complainant": {
+    "name": "Arjun Bhatt",
+    "statement": "A trading 'mentor' I met in a Telegram group convinced me to deposit my savings into this exchange app he recommended -- ₹3,00,000 in total. My dashboard showed huge profits, growing every day! But when I tried to withdraw, it asked for a 'processing fee' first, and after I paid that too, my account was frozen and the mentor vanished."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "website",
+      "label": "Trading Platform Dashboard",
+      "icon": "📈",
+      "fields": {
+        "page_text": "Account Balance: ₹9,40,000 (started from ₹3,00,000)\n[[unrealistic_returns::Guaranteed daily returns of 5-8%, displayed prominently on the homepage.]]\n[[no_license::No SEBI/financial regulator registration number or license displayed anywhere.]]\n[[withdrawal_fee::Withdrawal blocked until a 'processing/tax clearance fee' of ₹45,000 is paid first.]]"
+      },
+      "clues": [
+        {"id": "unrealistic_returns", "correct": true, "points": 20, "explanation": "No legitimate investment can guarantee fixed high daily returns -- this is one of the strongest indicators of an investment scam ('Ponzi-style' structure)."},
+        {"id": "no_license", "correct": true, "points": 15, "explanation": "Legitimate trading/exchange platforms operating in India must show relevant registration/compliance details. Their complete absence is a major red flag."},
+        {"id": "withdrawal_fee", "correct": true, "points": 20, "explanation": "Demanding an upfront 'fee' before allowing a withdrawal is a classic advance-fee scam tactic -- legitimate platforms deduct fees FROM the withdrawal, never require a separate payment first."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "social",
+      "label": "Telegram Group Messages",
+      "icon": "💬",
+      "fields": {
+        "messages": [
+          "[[fake_screenshots::Group regularly posted screenshots of other members' 'winnings', all using similar templates and unverifiable claims.]]",
+          "[[mentor_pressure::'Mentor' repeatedly pressured Arjun to 'invest more before the next price surge' whenever he hesitated.]]",
+          "Group and 'mentor' account both went silent and were deleted the same day the platform froze withdrawals."
+        ]
+      },
+      "clues": [
+        {"id": "fake_screenshots", "correct": true, "points": 10, "explanation": "Fabricated 'proof' of others winning is used to build false social trust and FOMO (fear of missing out), encouraging larger deposits."},
+        {"id": "mentor_pressure", "correct": true, "points": 10, "explanation": "Continuous pressure to invest more, especially when a victim hesitates, is a manipulation tactic typical of investment scam 'mentors' or 'recruiters'."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "wallet",
+      "label": "Cryptocurrency Wallet Trail",
+      "icon": "🪙",
+      "fields": {
+        "trail": [
+          "Arjun's deposit address received funds, which were [[mixer_hop::immediately forwarded through 3 different wallets within minutes, including a known 'mixing service']]",
+          "[[no_real_trading::Blockchain records show no actual trading activity ever occurred -- funds were never used to buy/sell any real cryptocurrency]]",
+          "Final wallet address has received deposits from at least 40 other unrelated victim addresses with a similar pattern."
+        ]
+      },
+      "clues": [
+        {"id": "mixer_hop", "correct": true, "points": 15, "explanation": "Routing funds through 'mixing services' is specifically designed to break the traceable link between victim deposits and the final destination, hiding the trail from investigators."},
+        {"id": "no_real_trading", "correct": true, "points": 15, "explanation": "On-chain evidence proving no real trades ever happened confirms the platform's 'dashboard profits' were entirely fabricated numbers, not real market activity."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "An organised investment-fraud ring running a fake trading platform and recruiting victims through social media 'mentor' personas, laundering stolen funds through cryptocurrency mixing services across at least 40 identified victims.",
+    "method": "A Ponzi-style fake crypto trading platform with fabricated returns, social-engineered recruitment via a trusted 'mentor' persona, and an advance-fee withdrawal scam to extract additional payments before disappearing."
+  },
+  "quiz": [
+    {
+      "q": "What is the biggest red flag of the trading platform's dashboard?",
+      "options": ["Its color scheme", "Guaranteed fixed high daily returns", "It was in English", "It had a mobile app"],
+      "answer": 1,
+      "explain": "No legitimate market-based investment can guarantee fixed high returns -- real markets fluctuate and involve risk."
+    },
+    {
+      "q": "Why did the platform ask for a 'processing fee' before allowing withdrawal?",
+      "options": ["This is standard for all exchanges", "It's an advance-fee scam tactic to extract more money before disappearing", "Government tax law requires it", "To verify Arjun's identity"],
+      "answer": 1,
+      "explain": "Legitimate platforms deduct any fees from the withdrawal amount itself -- demanding a separate upfront payment first is a scam tactic."
+    },
+    {
+      "q": "What does on-chain evidence of 'no real trading activity' prove?",
+      "options": ["The platform had a slow server", "The displayed profits were fabricated, not the result of real market trades", "Arjun made a mistake", "Nothing significant"],
+      "answer": 1,
+      "explain": "Blockchain records are publicly verifiable -- if no real trades occurred, the 'growing balance' shown on the dashboard was simply fake numbers in a database."
+    },
+    {
+      "q": "Why do scammers route stolen crypto through 'mixing services'?",
+      "options": ["To earn extra interest", "To break the traceable link between the victim's deposit and the final wallet, hiding the money trail", "It's required by exchanges", "To convert currency types"],
+      "answer": 1,
+      "explain": "Mixers intentionally obscure the path of funds on the blockchain, making it much harder for investigators to trace stolen money to its final destination."
+    },
+    {
+      "q": "What should you check before depositing money into any 'trading platform' or exchange?",
+      "options": ["Whether it has a nice logo", "Whether it has proper regulatory registration and a long, independently verifiable track record", "Whether a friend mentioned it once", "Whether the app is free to download"],
+      "answer": 1,
+      "explain": "Verifying genuine regulatory registration and independent, verifiable track record is essential before trusting any platform with your money."
+    }
+  ],
+  "learning": {
+    "what_happened": "Arjun was recruited into a fake crypto trading platform by a 'mentor' persona in a Telegram group. The platform showed fabricated, ever-growing 'profits' with no real trades behind them. When he tried to withdraw, he was charged a fake 'processing fee', after which the platform and mentor disappeared with his funds.",
+    "why": "Investment scams exploit greed (unrealistic returns), social trust (a relatable 'mentor' figure), and manufactured social proof (fake winner screenshots) to override normal investment caution.",
+    "prevention": [
+      "Be deeply skeptical of any platform promising guaranteed high or fixed returns.",
+      "Verify regulatory registration/licensing before depositing money anywhere.",
+      "Treat 'processing fees' required before a withdrawal as an automatic red flag -- legitimate platforms never do this.",
+      "Be cautious of investment advice from online acquaintances/'mentors', especially in group chats full of suspiciously uniform success stories."
+    ],
+    "best_practices": [
+      "Research independently (outside the recommending group) before investing in any platform.",
+      "Start with very small, test amounts before committing significant funds anywhere new.",
+      "Report crypto investment fraud at cybercrime.gov.in -- even if recovery is difficult, it helps authorities track these organised rings."
+    ]
+  }
+}

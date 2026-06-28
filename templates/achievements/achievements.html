@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+{% block title %}Achievements{% endblock %}
+{% block content %}
+
+<h1 class="mb-8">🎖️ Achievements</h1>
+<p class="muted mb-24">{{ earned_codes|length }}/{{ all_achievements|length }} badges unlocked</p>
+
+<div class="grid grid-cols-3">
+  {% for a in all_achievements %}
+  {% set earned = a.code in earned_codes %}
+  <div class="card fade-in-up {{ '' if earned else 'locked' }}" style="text-align:center; {{ '' if earned else 'opacity:.45;' }}">
+    <div style="font-size:2.2rem;">{{ a.icon if earned else "🔒" }}</div>
+    <h3 class="mt-8 mb-8">{{ a.name }}</h3>
+    <p class="muted" style="font-size:0.84rem;">{{ a.description }}</p>
+    {% if earned %}<span class="badge badge-completed mt-8">Unlocked</span>{% else %}<span class="badge badge-locked mt-8">Locked</span>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

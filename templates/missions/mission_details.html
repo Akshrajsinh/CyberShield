@@ -1,0 +1,58 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ mission.title }}{% endblock %}
+{% block content %}
+
+<a href="{{ url_for('missions.mission_list') }}" class="muted" style="font-size:0.82rem;">← Back to Case Files</a>
+
+<div class="card mt-16 fade-in-up card-glow" style="max-width: 800px; margin: 16px auto 0;">
+  <div class="flex-between mb-16">
+    <span class="mission-index">CASE {{ '%02d'|format(mission.id) }} / {{ total_mission_count }}</span>
+    <span class="badge badge-{{ mission.difficulty|lower }}">{{ mission.difficulty }}</span>
+  </div>
+
+  <h1 class="mb-8">{{ mission.title }}</h1>
+  <p class="muted mono mb-16">{{ mission.category }}</p>
+
+  <div class="card" style="background: var(--bg-deep);">
+    <div class="evidence-field-label">📞 Complaint Received</div>
+    <p style="font-style:italic;">"{{ mission.complainant.statement }}"</p>
+    <p class="muted" style="font-size:0.82rem; margin-top:8px;">— {{ mission.complainant.name }}, Complainant</p>
+  </div>
+
+  <div class="mt-24">
+    <div class="evidence-field-label">📋 Mission Briefing</div>
+    <p>{{ mission.briefing }}</p>
+  </div>
+
+  <div class="grid grid-cols-3 mt-24" style="text-align:center;">
+    <div class="card" style="background:var(--bg-deep);">
+      <div style="font-size:1.4rem;">🧾</div>
+      <div style="font-weight:600; margin-top:6px;">{{ mission.evidence|length }} Evidence Items</div>
+    </div>
+    <div class="card" style="background:var(--bg-deep);">
+      <div style="font-size:1.4rem;">❓</div>
+      <div style="font-weight:600; margin-top:6px;">{{ mission.quiz|length }} Quiz Questions</div>
+    </div>
+    <div class="card" style="background:var(--bg-deep);">
+      <div style="font-size:1.4rem;">⚡</div>
+      <div style="font-weight:600; margin-top:6px;">Up to {{ summary.max_score }} pts</div>
+    </div>
+  </div>
+
+  {% if progress and progress['status'] == 'completed' %}
+  <div class="card mt-24" style="background:rgba(34,211,238,0.08); border-color: var(--border-bright);">
+    <div class="flex-between">
+      <div>
+        <div style="font-weight:600;">Previous best: {{ progress['accuracy'] }}% accuracy</div>
+        <div class="muted" style="font-size:0.82rem;">{{ "★" * progress['stars'] }}{{ "☆" * (3 - progress['stars']) }} · {{ progress['attempts'] }} attempt(s)</div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <a href="{{ url_for('investigation.play', mission_id=mission.id) }}" class="btn btn-primary btn-block mt-24">
+    🔎 Begin Investigation
+  </a>
+</div>
+
+{% endblock %}

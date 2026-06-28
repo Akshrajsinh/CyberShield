@@ -1,0 +1,42 @@
+{% extends "layouts/base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+
+<h1 class="mb-8">🏅 Investigator Leaderboard</h1>
+<p class="muted mb-24">Top cyber crime investigators ranked by total XP.</p>
+
+<div class="card">
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr style="text-align:left; color:var(--text-dim); font-size:0.76rem; text-transform:uppercase;">
+        <th style="padding:10px;">#</th>
+        <th style="padding:10px;">Investigator</th>
+        <th style="padding:10px;">Rank</th>
+        <th style="padding:10px;">XP</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in top_users %}
+      <tr style="border-top:1px solid var(--border); {{ 'background:rgba(34,211,238,0.08);' if u.id == current_user.id }}">
+        <td style="padding:10px; font-family:var(--font-mono);">
+          {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}
+        </td>
+        <td style="padding:10px; white-space:nowrap;">
+          <span class="avatar-circle" style="width:28px;height:28px;font-size:0.8rem; display:inline-flex; vertical-align:middle; margin-right:8px;">{{ u.full_name[0]|upper }}</span>
+          {{ u.full_name }} {% if u.id == current_user.id %}<span class="muted">(you)</span>{% endif %}
+        </td>
+        <td style="padding:10px; white-space:nowrap;"><span class="badge badge-completed">{{ u.rank }}</span></td>
+        <td style="padding:10px; font-family:var(--font-mono); color:var(--cyan);">{{ u.xp }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+{% if my_rank %}
+<p class="text-center mt-16 muted">You're ranked <strong style="color:var(--gold);">#{{ my_rank }}</strong> out of {{ top_users|length }} investigators shown.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{
+  "id": 13,
+  "title": "The Fake Job Offer",
+  "category": "Phishing Detection",
+  "difficulty": "Expert",
+  "briefing": "A recent graduate received a 'work-from-home' job offer with an unusually high salary, requiring a small 'registration fee' to begin. After paying multiple 'fees', she realised the job never existed. Investigate the offer letter and website to expose the scam pattern.",
+  "complainant": {
+    "name": "Neha Joshi",
+    "statement": "I applied to a 'data entry, work from home' job I saw on a job-search Telegram channel. They sent me an official-looking offer letter and said I needed to pay a ₹1,500 'registration fee' for training materials. After I paid, they asked for more fees for a 'laptop security deposit' and 'ID verification'. I've now paid ₹6,800 total and still have no actual job."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "email",
+      "label": "The 'Offer Letter'",
+      "icon": "📧",
+      "fields": {
+        "from": "hr.recruitment@[[odd_domain::globaldataworks-careers.co]]",
+        "subject": "Congratulations! You're Selected -- Work From Home Data Entry Job",
+        "body": "Dear Candidate,\n\nWe are pleased to offer you the position of Data Entry Executive with a salary of [[unrealistic_salary::₹45,000/month for just 2-3 hours of work per day, no experience required]].\n\n[[no_interview::You have been selected without any interview or skills assessment.]]\n\nTo proceed, please pay a [[registration_fee::refundable registration fee of ₹1,500 within 24 hours]] to confirm your seat, as we have limited slots."
+      },
+      "clues": [
+        {"id": "odd_domain", "correct": true, "points": 10, "explanation": "A generic, unofficial-looking domain unrelated to any verifiable real company is a common sign of a fake recruiter."},
+        {"id": "unrealistic_salary", "correct": true, "points": 15, "explanation": "A high salary for minimal hours/effort and no experience is designed to be irresistibly attractive -- genuine entry-level remote roles rarely offer this combination."},
+        {"id": "no_interview", "correct": true, "points": 15, "explanation": "Legitimate employers virtually always have some selection process. Being 'selected' with zero interview or assessment is a major red flag."},
+        {"id": "registration_fee", "correct": true, "points": 20, "explanation": "Genuine employers NEVER charge candidates a fee to be hired -- any 'registration', 'training', or 'security deposit' fee request is a scam, regardless of being called 'refundable'."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "transaction",
+      "label": "Payment History",
+      "icon": "🧾",
+      "fields": {
+        "lines": [
+          "₹1,500 paid for 'registration fee'",
+          "₹3,000 paid for [[escalating_fees::'mandatory laptop security deposit' (claimed refundable after 3 months)]]",
+          "₹2,300 paid for 'ID verification and onboarding kit'",
+          "All payments made to [[personal_account::different personal UPI IDs/bank accounts each time, not a registered company account]]"
+        ]
+      },
+      "clues": [
+        {"id": "escalating_fees", "correct": true, "points": 15, "explanation": "Scammers request a small initial fee to build commitment, then escalate with additional invented fees -- a 'sunk cost' manipulation tactic that keeps victims paying."},
+        {"id": "personal_account", "correct": true, "points": 15, "explanation": "Payments going to different personal accounts rather than one verifiable registered company account strongly indicates a scam operation, not real payroll/HR processing."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "website",
+      "label": "Company 'Website'",
+      "icon": "🌐",
+      "fields": {
+        "page_text": "[[recent_domain::Domain registered only 2 weeks before the job postings began appearing.]]\n[[stock_photos::All 'employee' photos on the About Us page are common stock photography, reverse-image-searchable to unrelated stock sites.]]\nNo verifiable physical office address, only a generic contact form."
+      },
+      "clues": [
+        {"id": "recent_domain", "correct": true, "points": 15, "explanation": "A domain registered only weeks before recruitment began strongly suggests the 'company' was set up specifically to run this scam, not an established business."},
+        {"id": "stock_photos", "correct": true, "points": 10, "explanation": "Using generic stock photos instead of real employee photos is a common shortcut fake companies take when fabricating a trustworthy-looking website."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "A fake recruitment operation advertising on job-search social media channels, using disposable websites and personal payment accounts to collect upfront 'fees' from many job seekers before disappearing.",
+    "method": "An advance-fee job scam -- a fabricated job offer with no real position, designed purely to extract escalating 'fees' from hopeful applicants."
+  },
+  "quiz": [
+    {
+      "q": "What is the single most reliable sign of a fake job offer?",
+      "options": ["The job is remote", "Being asked to pay any fee to secure or start the job", "The salary is mentioned in the offer", "The email has a logo"],
+      "answer": 1,
+      "explain": "Legitimate employers pay YOU -- they never charge candidates registration, training, deposit, or 'onboarding kit' fees of any kind."
+    },
+    {
+      "q": "Why do scammers often start with a small fee before requesting more?",
+      "options": ["To follow legal requirements", "To build psychological commitment (sunk cost), making victims more likely to keep paying additional fees", "It's cheaper for them initially", "Random chance"],
+      "answer": 1,
+      "explain": "Once someone has already paid something, they're more likely to keep paying more to 'not waste' what they already spent -- scammers exploit this cognitive bias deliberately."
+    },
+    {
+      "q": "What does it mean if payments are requested to different personal UPI IDs/accounts each time?",
+      "options": ["Normal corporate payroll practice", "A strong sign this is not a real, registered company processing legitimate transactions", "Required for tax purposes", "It's more secure for the candidate"],
+      "answer": 1,
+      "explain": "Real companies pay/process fees (if any, which is rare) through verifiable registered business accounts, not shifting personal accounts."
+    },
+    {
+      "q": "Why is being 'selected' with no interview or assessment suspicious?",
+      "options": ["It means you're highly skilled", "Legitimate employers almost always have some selection process; skipping it suggests there's no real evaluation or job at all", "It saves everyone time, which is good", "It's standard for remote jobs"],
+      "answer": 1,
+      "explain": "A complete absence of any selection process suggests the 'job' isn't real -- there's nothing to actually evaluate candidates for."
+    },
+    {
+      "q": "What should a job seeker do to verify if a job offer is genuine?",
+      "options": ["Pay the fee to see what happens", "Independently verify the company's existence, reviews, and official contact details before paying anything", "Ask the recruiter for more personal photos", "Trust any offer with a professional-looking PDF"],
+      "answer": 1,
+      "explain": "Independently researching the company (official website, registration details, independent reviews, LinkedIn presence) before paying anything is essential to avoid this scam."
+    }
+  ],
+  "learning": {
+    "what_happened": "Neha was offered an unrealistically attractive work-from-home job with no real interview process. She was asked to pay escalating fees ('registration', 'security deposit', 'ID verification') to different personal accounts, and ultimately received no real job -- the entire operation existed purely to collect fees from many applicants.",
+    "why": "Advance-fee job scams exploit job seekers' hope and urgency (especially during job searches), using small initial fees to build commitment before escalating demands, while fabricated company branding adds a thin layer of credibility.",
+    "prevention": [
+      "Never pay any fee to be hired -- legitimate employers pay you, not the other way around.",
+      "Independently verify a company's existence, registration, and reviews before engaging further.",
+      "Be suspicious of job offers with unrealistically high pay for minimal effort/experience.",
+      "Be wary of jobs sourced from unofficial channels (random Telegram/WhatsApp groups) without independent verification."
+    ],
+    "best_practices": [
+      "Use reputable job platforms and verify company profiles/reviews (e.g. on LinkedIn or Glassdoor) before applying.",
+      "If you've already paid fees to a fake recruiter, stop all further payments immediately and report it.",
+      "Report job scams at cybercrime.gov.in or 1930, and warn others in the same recruitment channel."
+    ]
+  }
+}

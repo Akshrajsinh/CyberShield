@@ -1,0 +1,109 @@
+{
+  "id": 2,
+  "title": "The Fake UPI Refund",
+  "category": "UPI Scams",
+  "difficulty": "Beginner",
+  "briefing": "A college student selling an old phone online received a 'collect request' from a buyer claiming it was needed to send payment. After entering her UPI PIN, money left her account instead. Investigate the SMS and transaction trail to understand how this common UPI scam works.",
+  "complainant": {
+    "name": "Priya Verma",
+    "statement": "I was selling my old phone on an online marketplace. The buyer said he'd sent payment and that I needed to accept a request on my UPI app to receive it. I entered my PIN like he told me to, and ₹15,000 got deducted from my account instead!"
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "sms",
+      "label": "UPI App Notification",
+      "icon": "📱",
+      "fields": {
+        "sender": "BX-UPIPAY",
+        "message": "[[collect_request::You have received a collect request for Rs. 15,000.00 from buyer9981@upi.]] [[pin_prompt::Enter UPI PIN to approve.]]"
+      },
+      "clues": [
+        {"id": "collect_request", "correct": true, "points": 20, "explanation": "A 'collect request' is a request asking YOU to pay -- it is never used to receive money. Scammers disguise this as a payment notification."},
+        {"id": "pin_prompt", "correct": true, "points": 20, "explanation": "You only ever need to enter your UPI PIN to SEND/approve a payment, never to receive one. This is the single most important UPI safety rule."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "sms",
+      "label": "Chat with 'Buyer'",
+      "icon": "💬",
+      "fields": {
+        "sender": "Unknown Buyer",
+        "message": "Hi, I've sent the payment for the phone. [[fake_process::Please accept the request on your UPI app and enter your PIN to receive the money.]] [[fake_urgency::I need this done in 2 minutes, I'm about to board a flight.]]"
+      },
+      "clues": [
+        {"id": "fake_process", "correct": true, "points": 15, "explanation": "This is a fabricated 'process' -- legitimate UPI payments need no PIN entry from the receiver at all. The scammer is coaching the victim into approving a payment to themselves."},
+        {"id": "fake_urgency", "correct": true, "points": 10, "explanation": "Manufactured urgency ('boarding a flight') is used to prevent the victim from pausing to think or verify."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "transaction",
+      "label": "Transaction History",
+      "icon": "🧾",
+      "fields": {
+        "lines": [
+          "Debited ₹15,000 to [[unknown_vpa::buyer9981@upi (new, never paid before)]]",
+          "Transaction marked: [[collect_approved::'Collect Request Approved by User']]",
+          "No corresponding credit entry was ever received."
+        ]
+      },
+      "clues": [
+        {"id": "unknown_vpa", "correct": true, "points": 10, "explanation": "Money was sent to a UPI ID Priya had never transacted with before -- always verify unfamiliar payment requests."},
+        {"id": "collect_approved", "correct": true, "points": 10, "explanation": "The transaction log confirms it was a 'Collect Request' the user approved -- proof that she was the one who unknowingly authorised the debit."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "Operating under the UPI handle 'buyer9981@upi', linked to a SIM purchased with fake KYC documents -- a pattern common in organised online-marketplace scam rings.",
+    "method": "UPI 'collect request' fraud disguised as a payment, combined with social engineering to coach the victim into entering her PIN."
+  },
+  "quiz": [
+    {
+      "q": "What is a 'collect request' in UPI, really?",
+      "options": ["A request to receive money automatically", "A request asking the recipient to PAY money to someone", "A bank statement download", "A customer support ticket"],
+      "answer": 1,
+      "explain": "A collect request asks the receiver of the notification to pay -- approving it (with your PIN) sends money out of your account."
+    },
+    {
+      "q": "When do you need to enter your UPI PIN?",
+      "options": ["Only when sending or approving a payment", "Whenever you want to receive money", "Every time you open the app", "Only on weekends"],
+      "answer": 0,
+      "explain": "You NEVER need your PIN to receive money. If an app or person asks you to enter your PIN to 'receive' a payment, it's a scam."
+    },
+    {
+      "q": "What social engineering tactic did the scammer use in the chat message?",
+      "options": ["Offering a discount", "Manufactured urgency ('boarding a flight')", "Asking for a review", "Providing a tracking number"],
+      "answer": 1,
+      "explain": "Fake time pressure prevents victims from pausing to verify -- a very common scam tactic."
+    },
+    {
+      "q": "What should Priya have done when asked to 'enter her PIN to receive payment'?",
+      "options": ["Entered it quickly to help the buyer", "Refused and explained that PINs are only needed to send/approve payments, not receive them", "Shared her PIN over chat for convenience", "Asked for a different PIN"],
+      "answer": 1,
+      "explain": "Recognising that PIN entry is only for outgoing payments would have stopped this scam immediately."
+    },
+    {
+      "q": "Why do scammers prefer brand-new, unfamiliar UPI handles for these scams?",
+      "options": ["They're easier to type", "They are quickly abandoned/discarded after the fraud to avoid being traced", "They give better cashback", "UPI requires new handles for every sale"],
+      "answer": 1,
+      "explain": "Scammers use disposable UPI IDs (often linked to mule accounts or fraudulently obtained SIMs) and abandon them immediately after committing fraud."
+    }
+  ],
+  "learning": {
+    "what_happened": "Priya received a UPI 'collect request' disguised as an incoming payment notification. Coached by the scammer to 'accept' it with her PIN, she unknowingly authorised an outgoing payment of ₹15,000 to the scammer's UPI ID.",
+    "why": "Most UPI users assume payment notifications always mean money is coming IN, and PIN entry feels like a routine step -- scammers exploit this misunderstanding of how collect requests actually work.",
+    "prevention": [
+      "Remember: PIN entry = sending money, never receiving it.",
+      "Decline and verify any 'collect request' you didn't expect, regardless of who is asking.",
+      "Use your UPI app's built-in 'Decline' option for unfamiliar collect requests.",
+      "For online marketplace sales, prefer cash-on-delivery or verified payment gateways where possible."
+    ],
+    "best_practices": [
+      "Never share your UPI PIN, OTP, or app screen with anyone, including 'buyers' or 'sellers'.",
+      "Report fraudulent transactions immediately to your bank and at cybercrime.gov.in or 1930.",
+      "Most UPI apps let you set a daily transaction limit -- keep it low if you primarily use UPI for small payments."
+    ]
+  }
+}

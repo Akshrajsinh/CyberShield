@@ -1,0 +1,100 @@
+{
+  "id": 1,
+  "title": "The Bank Phishing Email",
+  "category": "Phishing Detection",
+  "difficulty": "Beginner",
+  "briefing": "A bank customer received an urgent email claiming his account would be suspended unless he 'verified' it immediately. He clicked the link, entered his details, and ₹50,000 vanished from his account within the hour. Analyze the email evidence to identify exactly how the scam worked.",
+  "complainant": {
+    "name": "Rohit Sharma",
+    "statement": "I got an email from what looked like my bank. It said my account would be blocked if I didn't verify it right away, so I clicked the link and logged in. An hour later, ₹50,000 was gone from my account."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "email",
+      "label": "Suspicious Email",
+      "icon": "📧",
+      "fields": {
+        "from": "SBI Bank Security Team <support@[[domain::sbi-secure-verify.com]]>",
+        "subject": "[[urgency::URGENT:]] Your Account Will Be Suspended in 24 Hours",
+        "body": "Dear Valued Customer,\n\nWe have detected unusual activity on your account. [[urgency::You must verify your account within 24 hours or it will be permanently suspended.]]\n\nPlease [[link::click here to verify your account now]].\n\n[[grammar::Kindly do the needful at the earliest to avoid any inconvenience.]]\n\nThank you for banking with us.\nSBI Bank Security Team"
+      },
+      "clues": [
+        {"id": "domain", "correct": true, "points": 20, "explanation": "The sender's domain 'sbi-secure-verify.com' is NOT an official SBI domain (the real bank uses onlinesbi.com / sbi.co.in). Lookalike domains are a classic phishing technique."},
+        {"id": "urgency", "correct": true, "points": 15, "explanation": "Threatening urgent consequences ('suspended in 24 hours') pressures victims into acting before they think carefully -- a hallmark social engineering tactic."},
+        {"id": "link", "correct": true, "points": 15, "explanation": "The link almost certainly leads to a fake login page that captures your username/password instead of the real bank site."},
+        {"id": "grammar", "correct": true, "points": 10, "explanation": "Awkward, overly formal phrasing ('kindly do the needful') is common in mass-produced phishing templates, often translated or copy-pasted."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "transaction",
+      "label": "Bank Statement",
+      "icon": "🧾",
+      "fields": {
+        "lines": [
+          "10:42 AM — Login from new device (IP: [[new_ip::103.45.22.187, location: unrecognised]])",
+          "10:47 AM — Password changed",
+          "10:51 AM — Beneficiary added: [[new_beneficiary::'XYZ Traders' -- never used before]]",
+          "10:53 AM — IMPS Transfer: ₹50,000 debited to new beneficiary",
+          "10:55 AM — Funds withdrawn via ATM in a different city within minutes"
+        ]
+      },
+      "clues": [
+        {"id": "new_ip", "correct": true, "points": 15, "explanation": "A login from an unrecognised IP/location right after the phishing email is a strong sign the attacker used the stolen credentials immediately."},
+        {"id": "new_beneficiary", "correct": true, "points": 15, "explanation": "Attackers quickly add a new beneficiary they control so they can move stolen funds out before the victim notices."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "Unidentified -- the phishing domain was registered 3 days before the attack using a privacy-protected registrar, and funds were withdrawn via an ATM in another city using a mule account ('XYZ Traders').",
+    "method": "Email spoofing + a fake bank login page (credential harvesting) followed by immediate fund transfer to a mule account."
+  },
+  "quiz": [
+    {
+      "q": "What is the biggest red flag in the email evidence?",
+      "options": ["The email was sent in the morning", "The sender's domain does not match the bank's real domain", "The email had a logo", "The email was too short"],
+      "answer": 1,
+      "explain": "A mismatched sender domain is the #1 phishing red flag -- always check the FULL email address, not just the display name."
+    },
+    {
+      "q": "Why do phishing emails often use urgent language like '24 hours to act'?",
+      "options": ["To be polite", "To give you time to verify", "To pressure you into acting without thinking carefully", "It's a legal requirement"],
+      "answer": 2,
+      "explain": "Urgency is a social engineering tactic that short-circuits careful thinking, making victims more likely to click without verifying."
+    },
+    {
+      "q": "What should Rohit have done instead of clicking the link in the email?",
+      "options": ["Clicked it on a friend's phone instead", "Typed the bank's official website address directly into his browser", "Replied asking if it's real", "Forwarded it to more people"],
+      "answer": 1,
+      "explain": "Always navigate to sensitive sites (banking, email) by typing the known official URL yourself, never via a link in an unsolicited message."
+    },
+    {
+      "q": "What does adding a new, never-used beneficiary right before a transfer usually indicate?",
+      "options": ["A normal monthly bill payment", "The account holder is travelling", "A mule account set up to receive stolen funds", "A bank error"],
+      "answer": 2,
+      "explain": "Fraudsters add new beneficiaries (often 'mule' accounts) specifically to move stolen money quickly before the victim can react."
+    },
+    {
+      "q": "After realising he was phished, what is the MOST urgent first step Rohit should take?",
+      "options": ["Wait a week to see if the money returns", "Immediately call his bank to block the account/cards and report the fraud", "Change his email password only", "Post about it on social media"],
+      "answer": 1,
+      "explain": "Speed matters -- immediately contacting the bank to freeze the account/cards and reporting to cybercrime.gov.in or 1930 gives the best chance of recovering funds or stopping further loss."
+    }
+  ],
+  "learning": {
+    "what_happened": "Rohit received a phishing email impersonating his bank, with a lookalike sender domain and a fake 'verify your account' link. He entered his real banking credentials on the fake page, which the attacker captured and used to log in to his real account, add a mule beneficiary, and transfer out ₹50,000.",
+    "why": "Phishing works because it combines a believable disguise (bank branding, official-sounding language) with psychological pressure (urgency, fear of losing access) that causes victims to act quickly instead of verifying carefully.",
+    "prevention": [
+      "Never click links in unsolicited emails claiming to be from your bank -- type the official URL yourself.",
+      "Check the FULL sender email address, not just the display name.",
+      "Enable Two-Factor Authentication (2FA) on your banking and email accounts.",
+      "Hover over (or long-press) links to preview the real destination URL before clicking."
+    ],
+    "best_practices": [
+      "Banks will never ask you to 'verify' your account via an emailed link under threat of suspension.",
+      "When in doubt, call your bank's official customer care number (found on their official site, not the email) to confirm.",
+      "Report suspicious emails to your bank's fraud department immediately."
+    ]
+  }
+}

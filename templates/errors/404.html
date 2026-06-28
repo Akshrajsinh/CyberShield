@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+{% block title %}Case Not Found{% endblock %}
+{% block content %}
+<div class="empty-state fade-in-up">
+  <div class="icon">🕵️‍♂️</div>
+  <h2>404 — This case file doesn't exist</h2>
+  <p class="muted">The investigation you're looking for may have been moved, closed, or never filed.</p>
+  <a class="btn btn-primary mt-16" href="{{ url_for('dashboard.home') if current_user else url_for('auth.login') }}">Back to Headquarters</a>
+</div>
+{% endblock %}
+{% block guest_content %}
+<div class="auth-wrap">
+  <div class="card auth-card text-center">
+    <h2>404</h2><p class="muted">Page not found.</p>
+    <a class="btn btn-primary mt-16" href="{{ url_for('auth.login') }}">Back to Login</a>
+  </div>
+</div>
+{% endblock %}

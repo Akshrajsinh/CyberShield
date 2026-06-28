@@ -1,0 +1,42 @@
+{% extends "layouts/base.html" %}
+{% block title %}Missions{% endblock %}
+{% block content %}
+
+<div class="flex-between mb-24 fade-in-up">
+  <div>
+    <h1 class="mb-8">🗂️ Case Files</h1>
+    <p class="muted">Choose an investigation. Complete a case to unlock the next one.</p>
+  </div>
+</div>
+
+<div class="grid grid-cols-3">
+  {% for m in missions %}
+  <div class="card mission-card fade-in-up {{ 'locked' if m.status == 'locked' else 'card-hover' }}">
+    <div class="flex-between">
+      <span class="mission-index">CASE {{ '%02d'|format(m.id) }}</span>
+      <span class="badge badge-{{ m.difficulty|lower }}">{{ m.difficulty }}</span>
+    </div>
+    <h3 class="mb-8">{{ m.title }}</h3>
+    <p class="muted" style="font-size:0.84rem; min-height:54px;">{{ m.briefing_short }}</p>
+    <div class="flex-between mt-8">
+      <span class="muted mono" style="font-size:0.76rem;">{{ m.category }}</span>
+      {% if m.status == 'completed' %}
+        <span class="stars">{{ "★" * m.stars }}{{ "☆" * (3 - m.stars) }}</span>
+      {% endif %}
+    </div>
+    <div class="divider"></div>
+    <div class="flex-between">
+      <span class="muted" style="font-size:0.78rem;">{{ m.evidence_count }} evidence · {{ m.quiz_count }} quiz Qs</span>
+      {% if m.status == 'locked' %}
+        <span class="badge badge-locked">🔒 Locked</span>
+      {% elif m.status == 'completed' %}
+        <a href="{{ url_for('missions.mission_details', mission_id=m.id) }}" class="btn btn-sm btn-ghost">Replay</a>
+      {% else %}
+        <a href="{{ url_for('missions.mission_details', mission_id=m.id) }}" class="btn btn-sm btn-primary">Investigate ▶</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

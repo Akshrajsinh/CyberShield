@@ -1,0 +1,112 @@
+{
+  "id": 14,
+  "title": "The WhatsApp Stock Tips Scam",
+  "category": "Cryptocurrency Scams",
+  "difficulty": "Expert",
+  "briefing": "A retired teacher was added to a WhatsApp group promising 'guaranteed' stock tips from a 'SEBI-registered' advisor, and was eventually convinced to invest through a private trading app. Investigate the group activity and app evidence to uncover this large-scale investment fraud.",
+  "complainant": {
+    "name": "Lata Subramaniam",
+    "statement": "I was added to a WhatsApp group with hundreds of members, all sharing screenshots of huge profits using tips from 'Mr. Verma', who claimed to be a SEBI-registered advisor. He convinced me to install a special trading app and invest my retirement savings of ₹6,50,000. The app showed my money growing to ₹14 lakhs, but when I tried to withdraw, it said I needed to pay 'income tax in advance' first. After I paid that too, the app stopped working entirely."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "social",
+      "label": "WhatsApp Group Activity",
+      "icon": "💬",
+      "fields": {
+        "messages": [
+          "[[unverifiable_sebi::'Mr. Verma' claims to be SEBI-registered but provides no verifiable registration number, and is not found in SEBI's public registered intermediaries list.]]",
+          "[[guaranteed_tips::Group repeatedly promises 'guaranteed', 'risk-free' returns on every stock tip shared.]]",
+          "[[fake_proof::Hundreds of near-identical profit screenshots are posted daily by different 'members', all using the same app interface and similar wording.]]",
+          "Admin removes anyone who asks skeptical questions about the advisor's credentials."
+        ]
+      },
+      "clues": [
+        {"id": "unverifiable_sebi", "correct": true, "points": 20, "explanation": "Genuine SEBI-registered investment advisors have a verifiable registration number checkable on SEBI's official website -- an unverifiable claim of registration is a major red flag."},
+        {"id": "guaranteed_tips", "correct": true, "points": 15, "explanation": "No legitimate stock market advice can be 'guaranteed' or 'risk-free' -- markets inherently involve risk, and claiming otherwise is illegal and a clear fraud indicator."},
+        {"id": "fake_proof", "correct": true, "points": 15, "explanation": "Mass-posted, near-identical 'proof' screenshots are manufactured social proof designed to create FOMO and false confidence in the scheme."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "website",
+      "label": "Private Trading App",
+      "icon": "📱",
+      "fields": {
+        "page_text": "App is [[not_official_store::not available on the Google Play Store or Apple App Store -- installed via a direct APK download link shared in the group]].\nPortfolio shows growth to ₹14,00,000 from an initial ₹6,50,000 deposit.\n[[advance_tax::Withdrawal blocked, requesting 'advance income tax payment of ₹1,80,000' before funds can be released.]]"
+      },
+      "clues": [
+        {"id": "not_official_store", "correct": true, "points": 20, "explanation": "Legitimate trading/investment apps are listed on official app stores with verifiable developer information. Sideloaded APKs from unofficial links are a major red flag and can also carry malware."},
+        {"id": "advance_tax", "correct": true, "points": 20, "explanation": "Income tax in India is never collected by a private trading app before a withdrawal -- this is a fabricated advance-fee scam tactic, identical in structure to the fake crypto exchange pattern."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "transaction",
+      "label": "Bank Transaction Trail",
+      "icon": "🧾",
+      "fields": {
+        "lines": [
+          "₹6,50,000 transferred via multiple transactions to [[multiple_personal_accounts::5 different individual bank accounts over 3 weeks, none registered to any verifiable broking/investment firm]]",
+          "₹1,80,000 'advance tax' payment made to yet another new personal account",
+          "All listed account holder names do not match 'Mr. Verma' or any company name referenced in the group."
+        ]
+      },
+      "clues": [
+        {"id": "multiple_personal_accounts", "correct": true, "points": 15, "explanation": "Splitting deposits across multiple individual personal accounts (rather than one verifiable registered firm account) is a classic structure used to launder fraud proceeds and evade detection."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "An organised investment fraud ring impersonating a SEBI-registered advisor, operating large WhatsApp/Telegram recruitment groups and a fake trading app, with proceeds funnelled through multiple mule bank accounts.",
+    "method": "A Ponzi-style fake stock-tips investment scam, combining impersonation of regulatory credentials, manufactured social proof, a fraudulent trading app showing fake portfolio growth, and an advance-fee tax scam to block withdrawals."
+  },
+  "quiz": [
+    {
+      "q": "How can you verify if someone is genuinely a SEBI-registered investment advisor?",
+      "options": ["Trust their claim if they sound confident", "Check their registration number against SEBI's official public registry", "Ask other group members to confirm", "There's no way to verify this"],
+      "answer": 1,
+      "explain": "SEBI maintains a public, searchable registry of registered intermediaries -- always verify claimed credentials independently rather than trusting a claim alone."
+    },
+    {
+      "q": "Why is the phrase 'guaranteed, risk-free returns' on stock tips a major red flag?",
+      "options": ["It's standard marketing language", "All stock market investments carry risk; guaranteeing otherwise is both false and illegal for a real advisor to claim", "It applies only to bonds", "It's a compliment to the advisor's skill"],
+      "answer": 1,
+      "explain": "Markets inherently involve risk and fluctuation -- any 'guarantee' of risk-free returns is a clear sign of fraud, not skilled advice."
+    },
+    {
+      "q": "Why is installing a trading app via a direct APK link (not an official app store) risky?",
+      "options": ["It's just slower to install", "It bypasses official app store review/security checks and may also be used to deliver malware", "It uses more battery", "It has no real risk"],
+      "answer": 1,
+      "explain": "Sideloaded apps skip the vetting official stores provide and are a common vector for both investment fraud apps and malware."
+    },
+    {
+      "q": "What is the real reason the app demanded 'advance income tax' before allowing withdrawal?",
+      "options": ["It's required by Indian tax law", "It's a fabricated advance-fee tactic to extract more money and stall/prevent withdrawal entirely", "It funds app maintenance", "It's a standard brokerage practice"],
+      "answer": 1,
+      "explain": "Real income tax is never collected by a private app before a withdrawal -- this fabricated 'fee' is designed purely to extract more money from victims who believe their funds are real."
+    },
+    {
+      "q": "Why did the scam split deposits across 5 different personal bank accounts?",
+      "options": ["For accounting convenience", "To make fraud proceeds harder to trace and to evade detection thresholds", "Banking regulations require this", "It was a customer choice"],
+      "answer": 1,
+      "explain": "Splitting funds across multiple unrelated personal accounts is a common money-laundering technique to obscure the trail and avoid triggering large-transaction scrutiny."
+    }
+  ],
+  "learning": {
+    "what_happened": "Lata was recruited into a WhatsApp investment scam group impersonating a SEBI-registered advisor, using fabricated profit 'proof' and a fake trading app (installed via unofficial APK) showing false portfolio growth. When she tried to withdraw, she was charged a fake 'advance tax' fee, after which the app and group operators became unreachable.",
+    "why": "This scam layers multiple manipulation techniques -- false regulatory authority, manufactured social proof, a convincing but fake app interface, and an advance-fee withdrawal block -- making it highly effective even against generally careful investors.",
+    "prevention": [
+      "Always independently verify any investment advisor's SEBI registration through the official SEBI website.",
+      "Treat any 'guaranteed' or 'risk-free' investment claim as an automatic red flag.",
+      "Only use trading/investment apps available on official app stores from verifiable, regulated companies.",
+      "Never pay any 'advance tax' or 'fee' directly to a private individual to release your own funds."
+    ],
+    "best_practices": [
+      "Be skeptical of unsolicited investment groups, especially ones discouraging questions about credentials.",
+      "Diversify investments only through well-established, regulated platforms with a long verifiable track record.",
+      "Report investment fraud immediately at cybercrime.gov.in, SEBI's SCORES portal, or 1930."
+    ]
+  }
+}

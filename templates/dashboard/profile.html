@@ -1,0 +1,65 @@
+{% extends "layouts/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+
+<div class="card mb-24 fade-in-up">
+  <div class="flex gap-16" style="align-items:center;">
+    <span class="avatar-circle" style="width:64px;height:64px;font-size:1.6rem;">{{ current_user.full_name[0]|upper }}</span>
+    <div>
+      <h2 class="mb-8">{{ current_user.full_name }}</h2>
+      <p class="muted mono" style="font-size:0.85rem;">@{{ current_user.username }} · {{ current_user.email }}</p>
+      <span class="badge badge-completed mt-8">{{ current_user.rank }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-4 stats-grid mb-24">
+  <div class="card stat-tile"><div class="value">{{ current_user.xp }}</div><div class="label">Total XP</div></div>
+  <div class="card stat-tile"><div class="value">{{ current_user.completed_missions_count }}/{{ total_mission_count }}</div><div class="label">Missions Solved</div></div>
+  <div class="card stat-tile"><div class="value">{{ current_user.accuracy }}%</div><div class="label">Quiz Accuracy</div></div>
+  <div class="card stat-tile"><div class="value">{{ achievements|length }}</div><div class="label">Badges Earned</div></div>
+</div>
+
+<div class="card mb-24">
+  <div class="panel-title">🗂️ Mission History</div>
+  <div class="table-scroll mt-16">
+  <table>
+    <thead>
+      <tr style="text-align:left; color:var(--text-dim); font-size:0.76rem; text-transform:uppercase;">
+        <th style="padding:8px;">Mission</th><th style="padding:8px;">Status</th>
+        <th style="padding:8px;">Accuracy</th><th style="padding:8px;">Stars</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in missions %}
+      <tr style="border-top:1px solid var(--border); font-size:0.85rem;">
+        <td style="padding:8px;">{{ m.id }}. {{ m.title }}</td>
+        <td style="padding:8px;"><span class="badge badge-{{ m.status }}">{{ m.status }}</span></td>
+        <td style="padding:8px;">{{ m.accuracy }}%</td>
+        <td style="padding:8px; color:var(--gold);">{{ "★" * m.stars }}{{ "☆" * (3 - m.stars) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="panel-title">🎖️ Earned Badges</div>
+  {% if achievements %}
+  <div class="grid grid-cols-3 mt-16">
+    {% for a in achievements %}
+    <div class="card" style="background:var(--bg-deep);">
+      <div style="font-size:1.6rem;">{{ a.icon }}</div>
+      <div style="font-weight:600; margin-top:6px;">{{ a.name }}</div>
+      <div class="muted" style="font-size:0.78rem;">{{ a.description }}</div>
+      <div class="muted mono" style="font-size:0.7rem; margin-top:6px;">{{ a.earned_at|fmt_datetime }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="muted">No badges earned yet.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

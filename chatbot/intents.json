@@ -1,0 +1,108 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "yo", "namaste"],
+      "responses": ["Hello Investigator! 🤖 I'm Cyber Buddy. Ask me about phishing, malware, OTP/UPI/QR scams, ransomware, passwords, or how CyberShield works."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "thx", "appreciate it", "helpful"],
+      "responses": ["You're welcome, Investigator! Stay sharp out there. 🕵️"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you", "exit", "quit chat"],
+      "responses": ["Stay safe online! Come back anytime you need backup on a case. 👋"]
+    },
+    {
+      "tag": "phishing",
+      "patterns": ["phishing", "fake email", "suspicious email", "spoofed email", "email scam", "what is phishing"],
+      "responses": ["Phishing is when an attacker sends a fake email or message pretending to be a trusted source (like your bank) to trick you into clicking a malicious link or sharing personal/banking details. Red flags: mismatched sender domains, urgent language, spelling errors, and links that don't match the real company's website. Try Mission 1: Phishing Email to practice spotting these!"]
+    },
+    {
+      "tag": "fake_website",
+      "patterns": ["fake website", "fake shopping site", "is this website real", "spot a fake site", "lookalike website"],
+      "responses": ["Fake websites often use lookalike domains (like 'amaz0n-deals.com'), missing or fake HTTPS padlocks, poor quality images, prices that are too good to be true, and no genuine contact/return policy. Always check the URL carefully and search for independent reviews before paying. Mission 4: Fake Shopping Website lets you practice this!"]
+    },
+    {
+      "tag": "password_security",
+      "patterns": ["password", "strong password", "password security", "how to make a strong password", "password tips"],
+      "responses": ["A strong password is at least 12 characters, mixes upper/lowercase letters, numbers, and symbols, and is NOT reused across sites. Avoid real words, birthdays, or '123456'. Try the Password Strength Challenge in the Cyber Lab to test your own passwords!"]
+    },
+    {
+      "tag": "social_engineering",
+      "patterns": ["social engineering", "manipulate", "pretexting", "impersonation scam"],
+      "responses": ["Social engineering is when an attacker manipulates you psychologically (urgency, fear, trust, or authority) instead of hacking your device directly -- e.g. pretending to be a bank officer or a friend in trouble. Never share OTPs, passwords, or personal details no matter how convincing or urgent the caller sounds."]
+    },
+    {
+      "tag": "malware",
+      "patterns": ["malware", "virus", "trojan", "worm", "what is malware"],
+      "responses": ["Malware is malicious software designed to damage, spy on, or take control of a device. Trojans disguise themselves as legitimate apps, viruses attach to files and spread, and worms self-replicate across networks. Never install APKs or apps from outside official app stores. Try the Malware Hunt mini-game in the Cyber Lab!"]
+    },
+    {
+      "tag": "ransomware",
+      "patterns": ["ransomware", "files encrypted", "ransom note", "locked files"],
+      "responses": ["Ransomware encrypts your files and demands payment (usually in cryptocurrency) for the decryption key. Never pay the ransom -- there's no guarantee you'll get your files back. Prevention: keep regular offline backups, keep software patched, and don't open unexpected attachments. Mission 8: Ransomware covers this in depth."]
+    },
+    {
+      "tag": "otp_fraud",
+      "patterns": ["otp", "one time password", "otp scam", "otp fraud", "shared my otp"],
+      "responses": ["An OTP (One-Time Password) should NEVER be shared with anyone -- not even someone claiming to be from your bank, RBI, or a delivery company. Legitimate organisations never ask for your OTP over a call or message. If you've shared an OTP and lost money, block your card immediately and report it via cybercrime.gov.in or 1930 (India's cybercrime helpline)."]
+    },
+    {
+      "tag": "upi_scam",
+      "patterns": ["upi fraud", "upi scam", "google pay scam", "phonepe scam", "fake payment request"],
+      "responses": ["Common UPI scams include fake 'collect requests' disguised as refunds (approving a collect request SENDS money, it doesn't receive it), QR codes that secretly request payment, and fake customer-care numbers found via search. Never enter your UPI PIN to 'receive' money -- you only need a PIN to SEND money."]
+    },
+    {
+      "tag": "crypto_fraud",
+      "patterns": ["crypto scam", "cryptocurrency fraud", "bitcoin scam", "investment scam crypto", "fake exchange"],
+      "responses": ["Cryptocurrency scams often promise guaranteed high returns, use fake trading dashboards, or trick you into sending funds to a 'mixer' wallet to hide the trail. Genuine investments never guarantee fixed high returns. Always verify exchanges are registered/regulated before depositing funds."]
+    },
+    {
+      "tag": "qr_scam",
+      "patterns": ["qr code scam", "fake qr", "qr fraud", "scan qr code"],
+      "responses": ["Scanning a malicious QR code can redirect you to a fake payment page or trigger a payment instead of receiving one. Always check the destination/UPI ID shown after scanning before confirming any payment, and never scan QR codes from untrusted strangers or unofficial posters."]
+    },
+    {
+      "tag": "wifi_attack",
+      "patterns": ["wifi attack", "evil twin", "public wifi safe", "fake hotspot", "man in the middle"],
+      "responses": ["An 'Evil Twin' attack sets up a fake Wi-Fi hotspot with a name similar to a legitimate one (like 'Free_Airport_WiFi') to intercept your traffic. Avoid logging into banking or email accounts on public Wi-Fi, and use a VPN when you must use an untrusted network."]
+    },
+    {
+      "tag": "email_spoofing",
+      "patterns": ["email spoofing", "spoofed sender", "fake sender address"],
+      "responses": ["Email spoofing fakes the 'From' address so a message looks like it came from someone you trust. Check the full email address (not just the display name), and look at email headers / SPF-DKIM results when in doubt."]
+    },
+    {
+      "tag": "digital_forensics",
+      "patterns": ["digital forensics", "how do investigators trace hackers", "ip tracking", "trace a hacker"],
+      "responses": ["Digital forensics investigators trace evidence through IP logs, email headers, metadata in images/documents, transaction trails, and device artifacts -- carefully preserving a chain of custody so evidence holds up if the case goes to court."]
+    },
+    {
+      "tag": "cyber_laws",
+      "patterns": ["cyber law", "it act", "cyber crime complaint", "report cybercrime", "cyber crime helpline"],
+      "responses": ["In India, cybercrimes are primarily governed by the IT Act, 2000. You can report any cybercrime at cybercrime.gov.in or call the national cyber helpline 1930. Act fast -- the sooner a fraudulent transaction is reported, the higher the chance of recovering funds."]
+    },
+    {
+      "tag": "faq_missions",
+      "patterns": ["how many missions", "what missions are there", "mission list", "how do missions work"],
+      "responses": ["CyberShield has 15 missions covering phishing, UPI fraud, Instagram hacks, fake shopping sites, OTP scams, QR scams, Wi-Fi attacks, ransomware, crypto theft, company data leaks, dark web marketplaces, AI deepfake scams, fake job offers, investment fraud, and a Final Mega Investigation. Complete a mission to unlock the next one!"]
+    },
+    {
+      "tag": "faq_xp",
+      "patterns": ["how do i get xp", "how does scoring work", "what is xp", "how to rank up"],
+      "responses": ["You earn +20 XP per piece of evidence correctly analysed, +10 XP per correct quiz answer, a +15 XP fast-investigation bonus, and a +50 XP perfect-investigation bonus. XP increases your Investigator Rank shown on your Dashboard."]
+    },
+    {
+      "tag": "faq_certificate",
+      "patterns": ["certificate", "how to get certificate", "final reward", "completion certificate"],
+      "responses": ["You earn a downloadable PDF certificate for every mission you pass (50%+ accuracy), plus a special Master Certificate once you complete all 15 missions. Find them all on your Dashboard and the Certificates page."]
+    }
+  ],
+  "fallback_responses": [
+    "I'm not 100% sure about that one yet, Investigator. Try asking me about phishing, OTP/UPI/QR scams, malware, ransomware, passwords, or how missions and XP work.",
+    "Hmm, I don't have a confident answer for that. You can also check the Training Academy or the Learning Summary after each mission for detailed explanations."
+  ]
+}

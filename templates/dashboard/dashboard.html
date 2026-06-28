@@ -1,0 +1,113 @@
+{% extends "layouts/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="flex-between mb-24 fade-in-up">
+  <div>
+    <h1 class="mb-8">Welcome back, {{ current_user.full_name.split(' ')[0] }} 👋</h1>
+    <p class="muted">National Cyber Investigation Center — Trainee Dashboard</p>
+  </div>
+  <a href="{{ url_for('missions.mission_list') }}" class="btn btn-primary">🚨 Start Investigation</a>
+</div>
+
+<div class="grid grid-cols-4 stats-grid mb-24 fade-in-up">
+  <div class="card stat-tile">
+    <div class="icon">🧩</div>
+    <div class="value">{{ completed_count }}/{{ total_missions }}</div>
+    <div class="label">Cases Closed</div>
+  </div>
+  <div class="card stat-tile">
+    <div class="icon">⭐</div>
+    <div class="value">{{ current_user.xp }}</div>
+    <div class="label">Total XP</div>
+  </div>
+  <div class="card stat-tile">
+    <div class="icon">🎯</div>
+    <div class="value">{{ current_user.accuracy }}%</div>
+    <div class="label">Quiz Accuracy</div>
+  </div>
+  <div class="card stat-tile">
+    <div class="icon">📜</div>
+    <div class="value">{{ certificates_count }}</div>
+    <div class="label">Certificates</div>
+  </div>
+</div>
+
+<div class="grid grid-cols-3 mb-24">
+  <div class="card span-2">
+    <div class="panel-title">📈 Rank Progress</div>
+    <p class="panel-subtitle">{{ current_user.rank }}{% if current_user.next_rank_info.name %} → {{ current_user.next_rank_info.name }}{% endif %}</p>
+    {% set info = current_user.next_rank_info %}
+    {% if info.name %}
+      {% set pct = ((current_user.xp / info.threshold) * 100) if info.threshold else 100 %}
+      <div class="progress-track"><div class="progress-fill" style="width: {{ pct }}%;"></div></div>
+      <p class="muted mt-8" style="font-size:0.8rem;">{{ info.xp_needed }} XP to {{ info.name }}</p>
+    {% else %}
+      <p class="muted">🏆 Maximum rank achieved! You are a {{ current_user.rank }}.</p>
+    {% endif %}
+
+    <div class="divider"></div>
+    <div class="panel-title">📊 Mission Performance</div>
+    <div id="progress-chart" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">🎖️ Recent Badges</div>
+    {% if recent_achievements %}
+      <div class="grid" style="gap:10px;">
+        {% for a in recent_achievements %}
+        <div class="flex gap-12" style="align-items:center;">
+          <span style="font-size:1.4rem;">{{ a.icon }}</span>
+          <div>
+            <div style="font-size:0.85rem; font-weight:600;">{{ a.name }}</div>
+            <div class="muted" style="font-size:0.74rem;">{{ a.description }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="icon">🎖️</div>
+        <p style="font-size:0.85rem;">No badges yet — solve your first case!</p>
+      </div>
+    {% endif %}
+    <a href="{{ url_for('achievements.view') }}" class="btn btn-ghost btn-sm btn-block mt-16">View All Badges</a>
+  </div>
+</div>
+
+<div class="card mb-24">
+  <div class="flex-between mb-16">
+    <div class="panel-title" style="margin-bottom:0;">🗂️ Continue Your Investigation</div>
+    <a href="{{ url_for('missions.mission_list') }}" class="muted" style="font-size:0.82rem;">View all missions →</a>
+  </div>
+
+  {% if next_mission %}
+  <div class="card card-hover" style="background:var(--bg-deep);">
+    <div class="flex-between">
+      <div>
+        <span class="mission-index">MISSION {{ next_mission.id }} / {{ total_missions }}</span>
+        <h3 class="mt-8 mb-8">{{ next_mission.title }}</h3>
+        <span class="badge badge-{{ next_mission.difficulty|lower }}">{{ next_mission.difficulty }}</span>
+        <span class="muted" style="font-size:0.82rem; margin-left:8px;">{{ next_mission.category }}</span>
+      </div>
+      <a href="{{ url_for('missions.mission_details', mission_id=next_mission.id) }}" class="btn btn-primary">Continue ▶</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🏆</div>
+    <p>You've completed every mission currently available. Legend status achieved!</p>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script>
+  fetch("{{ url_for('api.progress_summary') }}")
+    .then(r => r.json())
+    .then(data => CyberShieldCharts.renderBarChart('progress-chart', data.labels, data.accuracy));
+</script>
+{% endblock %}

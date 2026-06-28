@@ -1,0 +1,111 @@
+{
+  "id": 3,
+  "title": "The Instagram Account Takeover",
+  "category": "Social Engineering",
+  "difficulty": "Beginner",
+  "briefing": "A college student's Instagram account was taken over after she received a message about 'copyright infringement' on one of her photos. Soon her account was posting cryptocurrency ads and messaging her friends asking for money. Trace how the takeover happened.",
+  "complainant": {
+    "name": "Ananya Iyer",
+    "statement": "I got a DM saying my photo violated copyright and I had to appeal within 24 hours or lose my account. I clicked the link, logged in to 'appeal', and within minutes I was locked out. Now my account is posting crypto ads and DMing my friends for money!"
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "social",
+      "label": "Direct Message",
+      "icon": "📩",
+      "fields": {
+        "from_account": "instagram.copyright_team (NOT verified, [[fake_account::0 posts, created 4 days ago]])",
+        "message": "Your post has been reported for [[copyright_claim::copyright infringement]]. [[urgency::You must appeal within 24 hours or your account will be permanently disabled.]] [[link::Click here to submit your appeal]]"
+      },
+      "clues": [
+        {"id": "fake_account", "correct": true, "points": 15, "explanation": "A brand-new account with zero posts impersonating 'Instagram' is not an official channel -- real platform notices come through the app's built-in notification system, not DMs from random accounts."},
+        {"id": "copyright_claim", "correct": true, "points": 10, "explanation": "Copyright/policy violation claims are a popular pretext because they sound official and alarming."},
+        {"id": "urgency", "correct": true, "points": 15, "explanation": "A tight deadline pressures the victim into skipping careful verification."},
+        {"id": "link", "correct": true, "points": 15, "explanation": "The 'appeal' link leads to a fake Instagram login page designed to steal credentials."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "email",
+      "label": "Account Activity Email",
+      "icon": "📧",
+      "fields": {
+        "from": "security@instagram.com (real notification, arrived AFTER the DM)",
+        "subject": "Your password was changed",
+        "body": "Your Instagram password was changed. [[new_device::New login detected from a device and location you don't normally use.]] If this wasn't you, secure your account immediately."
+      },
+      "clues": [
+        {"id": "new_device", "correct": true, "points": 15, "explanation": "An unfamiliar device/location logging in right after the phishing DM confirms the attacker used the stolen credentials immediately."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "social",
+      "label": "Hacked Account's Recent Activity",
+      "icon": "🔁",
+      "fields": {
+        "messages": [
+          "[[crypto_post::Account posted 3 'guaranteed returns' cryptocurrency investment ads within an hour of takeover.]]",
+          "[[friend_dm::Sent DMs to close friends: 'Hey, I'm in an emergency, can you send me ₹5,000? I'll pay you back tomorrow.']]",
+          "Two-factor authentication was disabled immediately after takeover."
+        ]
+      },
+      "clues": [
+        {"id": "crypto_post", "correct": true, "points": 10, "explanation": "Posting crypto scam ads is a common way attackers monetise a stolen account's follower base."},
+        {"id": "friend_dm", "correct": true, "points": 10, "explanation": "Impersonating the victim to ask their own friends for 'emergency' money is a classic social engineering follow-up exploiting trust."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "An account-takeover ring using fake 'copyright violation' phishing DMs at scale, then monetising hijacked accounts via crypto-scam ads and friend-targeted money requests.",
+    "method": "Social engineering (fake copyright notice) + credential-phishing link + 2FA removal to lock out the real owner."
+  },
+  "quiz": [
+    {
+      "q": "Why did the scammer use a 'copyright infringement' pretext?",
+      "options": ["It's the only message Instagram allows", "It sounds official and creates fear of losing the account", "It's required by law", "It guarantees a discount"],
+      "answer": 1,
+      "explain": "Official-sounding, alarming pretexts (copyright, policy violation, account suspension) are common because they pressure victims to react quickly."
+    },
+    {
+      "q": "How can you tell the DM was NOT from real Instagram support?",
+      "options": ["It used proper grammar", "It came from an unverified, brand-new account with no posts", "It had a profile picture", "It was sent at night"],
+      "answer": 1,
+      "explain": "Official platform communications come through the app's built-in system, not random DM accounts -- especially ones with no history."
+    },
+    {
+      "q": "What is the FIRST thing you should check before clicking an 'account appeal' link?",
+      "options": ["Whether the message has emojis", "Whether the sender is an official, verified account and matches the platform's real communication channels", "How many likes the message has", "The time it was sent"],
+      "answer": 1,
+      "explain": "Verifying the sender's authenticity (official verified account / in-app notification) is the most important first check."
+    },
+    {
+      "q": "Why did the attacker immediately disable two-factor authentication (2FA)?",
+      "options": ["To improve account speed", "To lock the real owner out and prevent her from regaining access", "It happens automatically", "To save battery"],
+      "answer": 1,
+      "explain": "Disabling 2FA and changing recovery details locks the legitimate owner out, making the account harder to recover."
+    },
+    {
+      "q": "Why did the attacker message Ananya's own friends asking for money?",
+      "options": ["To advertise a sale", "To exploit the trust her friends have in her identity", "It was a mistake", "To test the account's speed"],
+      "answer": 1,
+      "explain": "People are far more likely to send money when the request appears to come from someone they personally trust -- attackers exploit hijacked identities for exactly this reason."
+    }
+  ],
+  "learning": {
+    "what_happened": "Ananya was sent a fake 'copyright violation' DM from an unverified account, leading her to a phishing login page. Her real credentials were stolen, used to log in, disable 2FA, lock her out, and the account was then used to post crypto scam ads and request money from her friends.",
+    "why": "Impersonating an official platform notice triggers fear (losing your account/content), and urgency prevents victims from pausing to verify the sender's authenticity before clicking.",
+    "prevention": [
+      "Never log in via a link sent in a DM -- always go directly to the app/website.",
+      "Check whether 'official' messages come from a verified account with a long history, not a brand-new profile.",
+      "Enable 2FA using an authenticator app (not just SMS) for stronger protection.",
+      "Be skeptical of any message claiming urgent account suspension."
+    ],
+    "best_practices": [
+      "If you suspect a takeover, immediately use the platform's official 'My account was hacked' recovery flow.",
+      "Warn your contacts immediately if your account starts behaving strangely, so they don't fall for follow-up scams.",
+      "Use a unique, strong password for social media accounts -- never reuse your email password."
+    ]
+  }
+}

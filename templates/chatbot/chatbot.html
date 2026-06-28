@@ -1,0 +1,38 @@
+{% extends "layouts/base.html" %}
+{% block title %}Cyber Buddy{% endblock %}
+{% block content %}
+
+<h1 class="mb-8">🤖 Cyber Buddy</h1>
+<p class="muted mb-24">Your 24/7 cybersecurity assistant. Ask about phishing, scams, passwords, or how CyberShield works.</p>
+
+<div class="grid chatbot-layout" style="gap:20px;">
+  <div class="card chatbot-window-card">
+    <div id="chat-window" class="scrollbar-thin" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:6px;">
+      <div class="chatbot-bubble bot">Hello Investigator! 🤖 I'm Cyber Buddy. Ask me about phishing, OTP/UPI/QR scams, malware, ransomware, passwords, or how missions and XP work.</div>
+      {% for h in history %}
+        <div class="chatbot-bubble user">{{ h.message }}</div>
+        <div class="chatbot-bubble bot">{{ h.response }}</div>
+      {% endfor %}
+    </div>
+    <form id="chat-form" class="flex gap-12 mt-16" style="flex-wrap: nowrap;">
+      <input type="text" id="chat-input" placeholder="Ask Cyber Buddy something..." autocomplete="off" required style="flex:1; min-width:0;">
+      <button type="submit" class="btn btn-primary">Send</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">💡 Try asking about</div>
+    <div class="flex" style="flex-wrap:wrap; gap:8px; margin-top:10px;">
+      {% for topic in topics %}
+      <button class="evidence-tab quick-topic" data-topic="{{ topic }}">{{ topic }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+<script>CyberBuddy.init("{{ url_for('chatbot.send') }}");</script>
+{% endblock %}

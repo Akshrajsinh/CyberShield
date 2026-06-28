@@ -1,0 +1,109 @@
+{
+  "id": 8,
+  "title": "The Ransomware Attack",
+  "category": "Ransomware",
+  "difficulty": "Advanced",
+  "briefing": "A small accounting firm's computers were suddenly locked, with all files renamed and a ransom note demanding cryptocurrency payment for a decryption key. Investigate the malware delivery method and the ransom note to advise the firm on how to respond.",
+  "complainant": {
+    "name": "Deepa Krishnan (Office Manager, Krishnan & Co. Accounting)",
+    "statement": "One of our staff opened an email attachment that looked like an invoice. Minutes later, all our files had a weird new extension and we got a message demanding payment in Bitcoin to unlock them. We're a small firm and have client tax data on those machines!"
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "email",
+      "label": "The Email That Started It",
+      "icon": "📧",
+      "fields": {
+        "from": "billing@vendor-invoices-secure.[[odd_domain::xyz]]",
+        "subject": "Invoice #88213 -- Payment Overdue",
+        "body": "Please find attached the overdue invoice. [[macro_attachment::Attachment: Invoice_88213.docm (Word document with Macros enabled)]]\n\n[[enable_content_prompt::Document displayed 'Enable Content/Macros to view this protected document' when opened.]]"
+      },
+      "clues": [
+        {"id": "odd_domain", "correct": true, "points": 10, "explanation": "Unusual top-level domains combined with generic billing language are common in malware-delivery phishing emails."},
+        {"id": "macro_attachment", "correct": true, "points": 15, "explanation": "'.docm' files contain macros (small programs) that can execute malicious code -- legitimate invoices are almost never sent as macro-enabled Word documents."},
+        {"id": "enable_content_prompt", "correct": true, "points": 20, "explanation": "This is the critical moment of infection: clicking 'Enable Content' runs the hidden macro, which silently downloads and installs the ransomware. Genuine documents never need you to 'enable' anything to simply view them."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "file",
+      "label": "Ransom Note (found on desktop)",
+      "icon": "🗒️",
+      "fields": {
+        "filename": "READ_ME_TO_DECRYPT.txt",
+        "content": "All your files have been encrypted with military-grade encryption.\n[[crypto_demand::To recover your files, send 0.5 BTC to the wallet address below within 72 hours.]]\n[[no_guarantee::We cannot guarantee file recovery even after payment -- many victims who pay receive nothing.]]\n[[contact_tor::Contact us only via the Tor browser link provided -- no other contact method will be answered.]]"
+      },
+      "clues": [
+        {"id": "crypto_demand", "correct": true, "points": 15, "explanation": "Cryptocurrency payment demands with a tight deadline are standard ransomware tactics -- crypto is harder to trace than bank transfers."},
+        {"id": "no_guarantee", "correct": true, "points": 10, "explanation": "Authorities consistently warn that paying ransomware demands provides no guarantee of file recovery, and may mark you as a target for repeat attacks."},
+        {"id": "contact_tor", "correct": false, "points": 0, "explanation": "Using Tor for anonymous contact is standard attacker behaviour, but on its own it's just a contact method, not the strongest evidentiary clue about how the infection happened."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "network",
+      "label": "IT/Network Log",
+      "icon": "🖥️",
+      "fields": {
+        "log": "[[no_backup::No recent offline backup of the affected file server was found -- last backup was 8 months old.]]\n[[spread::Ransomware spread to two additional shared-drive computers within 20 minutes of the initial infection.]]\n[[outdated_software::Antivirus definitions on the infected machine were over 90 days out of date.]]"
+      },
+      "clues": [
+        {"id": "no_backup", "correct": true, "points": 15, "explanation": "The lack of a recent backup is the single biggest factor turning this into a crisis -- with current backups, the firm could simply restore files and ignore the ransom demand."},
+        {"id": "spread", "correct": true, "points": 10, "explanation": "Ransomware often spreads automatically across a network via shared drives, which is why network segmentation and quick isolation matter."},
+        {"id": "outdated_software", "correct": true, "points": 10, "explanation": "Outdated antivirus/security software is less likely to detect and block new or modified malware variants."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "A ransomware-as-a-service affiliate group distributing malware via mass phishing campaigns with macro-enabled document attachments, demanding cryptocurrency payment through anonymised Tor-based communication.",
+    "method": "Macro-based malware delivered via a phishing email attachment, which encrypted files across the network and demanded a cryptocurrency ransom for decryption."
+  },
+  "quiz": [
+    {
+      "q": "What action actually triggered the ransomware infection?",
+      "options": ["Opening the email itself", "Clicking 'Enable Content/Macros' on the attached Word document", "Reading the subject line", "Receiving the invoice"],
+      "answer": 1,
+      "explain": "Enabling macros runs the embedded malicious code -- simply receiving or even opening the document preview is much lower risk than enabling macros."
+    },
+    {
+      "q": "Why do security experts generally advise against paying ransomware demands?",
+      "options": ["It's always illegal", "There's no guarantee of file recovery, and it can mark you as a target for future attacks", "It's too slow", "Bitcoin is hard to buy"],
+      "answer": 1,
+      "explain": "Many victims who pay never get a working decryption key, and paying can signal you're willing to pay again in the future."
+    },
+    {
+      "q": "What single preventative measure would have made this incident far less damaging?",
+      "options": ["A stronger Wi-Fi password", "Regular, recent OFFLINE backups of important files", "A bigger monitor", "Faster internet"],
+      "answer": 1,
+      "explain": "With recent offline backups, the firm could simply wipe infected machines and restore data, completely avoiding the ransom dilemma."
+    },
+    {
+      "q": "Why should organisations be cautious about macro-enabled Office documents from emails?",
+      "options": ["They load slowly", "Macros can execute code automatically, which attackers exploit to install malware", "They use more storage", "They are always corrupted"],
+      "answer": 1,
+      "explain": "Macros are powerful mini-programs; attackers abuse this feature to silently run malicious code once 'enabled'."
+    },
+    {
+      "q": "What should an organisation do FIRST upon discovering an active ransomware infection?",
+      "options": ["Pay immediately to stop the spread", "Isolate/disconnect infected machines from the network to prevent further spread, then involve IT/security professionals", "Restart all computers normally", "Ignore it and keep working"],
+      "answer": 1,
+      "explain": "Immediate network isolation limits the spread to other systems while a proper incident response (and law enforcement reporting) is organised."
+    }
+  ],
+  "learning": {
+    "what_happened": "A phishing email with a macro-enabled Word document attachment was opened by staff, who enabled macros that silently installed ransomware. It encrypted files and spread across the office network, and attackers demanded a Bitcoin ransom via Tor for a decryption key.",
+    "why": "Macro-based malware delivery remains effective because office documents feel routine and trustworthy, and many users don't understand the risk of 'enabling content' on unexpected documents.",
+    "prevention": [
+      "Disable macros by default in Office applications; only enable for fully trusted, verified documents.",
+      "Maintain regular, OFFLINE backups of critical files (so ransomware can't encrypt them too).",
+      "Keep antivirus/endpoint security software and definitions fully up to date.",
+      "Train staff to be suspicious of unexpected invoice/billing attachments, especially ones requiring 'enabling' anything."
+    ],
+    "best_practices": [
+      "Segment networks so malware on one device can't freely spread to all shared drives.",
+      "Have an incident response plan: isolate infected machines immediately, then involve IT/security experts.",
+      "Report ransomware incidents to CERT-In (cert-in.org.in) and cybercrime.gov.in -- don't rely solely on paying attackers."
+    ]
+  }
+}

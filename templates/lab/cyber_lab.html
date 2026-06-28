@@ -1,0 +1,88 @@
+{% extends "layouts/base.html" %}
+{% block title %}Cyber Lab{% endblock %}
+{% block content %}
+
+<h1 class="mb-8">🧪 Cyber Lab</h1>
+<p class="muted mb-24">Standalone practice tools — sharpen your skills outside of missions.</p>
+
+<div class="grid grid-cols-2">
+
+  <div class="card">
+    <div class="panel-title">🔑 Password Strength Challenge</div>
+    <p class="panel-subtitle">Type any password to see how strong it is (nothing is saved or sent anywhere except this check).</p>
+    <input type="text" id="pw-input" placeholder="Try a password...">
+    <div class="progress-track mt-16"><div class="progress-fill" id="pw-bar" style="width:0%; background: var(--red);"></div></div>
+    <p class="mt-8" id="pw-label" style="font-weight:600;">—</p>
+    <ul id="pw-tips" class="muted" style="font-size:0.84rem;"></ul>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">#️⃣ Hash Generator</div>
+    <p class="panel-subtitle">Generate SHA-256 / MD5 hashes — used by investigators to verify file integrity & detect known malware signatures.</p>
+    <input type="text" id="hash-input" placeholder="Enter text or a file's content...">
+    <button class="btn btn-primary btn-sm mt-16" id="hash-btn">Generate Hash</button>
+    <div class="mt-16">
+      <div class="evidence-field-label">SHA-256</div>
+      <p class="mono" id="hash-sha256" style="word-break:break-all; font-size:0.78rem;">—</p>
+      <div class="evidence-field-label mt-8">MD5</div>
+      <p class="mono" id="hash-md5" style="word-break:break-all; font-size:0.78rem;">—</p>
+    </div>
+  </div>
+
+  <div class="card span-2">
+    <div class="panel-title">🌐 WHOIS Lookup (Simulated)</div>
+    <p class="panel-subtitle">Investigate a domain's registration details to help spot lookalike / freshly-registered scam sites. This is a simulated dataset for training purposes — not a live WHOIS query.</p>
+    <div class="flex gap-12">
+      <input type="text" id="whois-input" placeholder="e.g. sbi-secure-verify.com" style="flex:1; min-width:160px;">
+      <button class="btn btn-primary" id="whois-btn">Lookup</button>
+    </div>
+    <div id="whois-result" class="mt-16"></div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById("pw-input").addEventListener("input", (e) => {
+  fetch("{{ url_for('lab.password_checker') }}", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({password: e.target.value})
+  }).then(r => r.json()).then(data => {
+    const pct = (data.score / 6) * 100;
+    const bar = document.getElementById("pw-bar");
+    bar.style.width = pct + "%";
+    bar.style.background = pct >= 80 ? "var(--green)" : pct >= 50 ? "var(--gold)" : "var(--red)";
+    document.getElementById("pw-label").textContent = data.label;
+    document.getElementById("pw-tips").innerHTML = data.tips.map(t => `<li>${t}</li>`).join("");
+  });
+});
+
+document.getElementById("hash-btn").addEventListener("click", () => {
+  const text = document.getElementById("hash-input").value;
+  fetch("{{ url_for('lab.hash_generator') }}", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({text})
+  }).then(r => r.json()).then(data => {
+    document.getElementById("hash-sha256").textContent = data.sha256;
+    document.getElementById("hash-md5").textContent = data.md5;
+  });
+});
+
+document.getElementById("whois-btn").addEventListener("click", () => {
+  const domain = document.getElementById("whois-input").value;
+  fetch("{{ url_for('lab.whois_lookup') }}", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({domain})
+  }).then(r => r.json()).then(data => {
+    const verdictColor = data.verdict.includes("Suspicious") ? "var(--red)" : data.verdict.includes("Caution") ? "var(--gold)" : "var(--green)";
+    document.getElementById("whois-result").innerHTML = `
+      <div class="card" style="background:var(--bg-deep);">
+        <div class="flex-between"><strong>${data.domain}</strong><span style="color:${verdictColor}; font-weight:700;">${data.verdict}</span></div>
+        <p class="muted mt-8" style="font-size:0.85rem;">Registered: ${data.registered} · Registrar: ${data.registrar} · Country: ${data.country}</p>
+      </div>`;
+  });
+});
+</script>
+{% endblock %}

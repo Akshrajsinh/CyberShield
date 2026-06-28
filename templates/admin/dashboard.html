@@ -1,0 +1,46 @@
+{% extends "layouts/base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+
+<h1 class="mb-8">🛠️ Admin Dashboard</h1>
+<p class="muted mb-24">Class-wide overview for instructors/administrators.</p>
+
+<div class="grid grid-cols-3 mb-24">
+  <div class="card stat-tile"><div class="value">{{ total_users }}</div><div class="label">Total Trainees</div></div>
+  <div class="card stat-tile"><div class="value">{{ total_completions }}</div><div class="label">Missions Completed</div></div>
+  <div class="card stat-tile"><div class="value">{{ avg_accuracy }}%</div><div class="label">Avg. Accuracy</div></div>
+</div>
+
+<div class="grid grid-cols-2">
+  <div class="card">
+    <div class="panel-title">🏅 Top Trainees</div>
+    <div class="table-scroll mt-8">
+    <table>
+      {% for u in top_users %}
+      <tr style="border-top:1px solid var(--border); font-size:0.85rem;">
+        <td style="padding:8px;">{{ u.full_name }}</td>
+        <td style="padding:8px; color:var(--text-dim);">@{{ u.username }}</td>
+        <td style="padding:8px; color:var(--cyan); text-align:right;">{{ u.xp }} XP</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="panel-title">📊 Mission Difficulty Analysis</div>
+    <div class="table-scroll mt-8">
+    <table>
+      {% for m in mission_stats %}
+      <tr style="border-top:1px solid var(--border); font-size:0.85rem;">
+        <td style="padding:8px;">{{ mission_titles.get(m['mission_id'], 'Mission ' + (m['mission_id']|string)) }}</td>
+        <td style="padding:8px;">{{ m['attempts'] }} completions</td>
+        <td style="padding:8px; text-align:right;">{{ "%.1f"|format(m['avg_accuracy']) }}% avg</td>
+      </tr>
+      {% endfor %}
+    </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

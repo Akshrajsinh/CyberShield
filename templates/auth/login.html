@@ -1,0 +1,35 @@
+{% extends "layouts/base.html" %}
+{% block title %}Login{% endblock %}
+{% block guest_content %}
+<div class="auth-wrap">
+  <div class="card auth-card fade-in-up card-glow">
+    <div class="text-center mb-24">
+      <div style="font-size:2.4rem;">🛡️</div>
+      <h2 class="mb-8">CyberShield</h2>
+      <p class="muted" style="font-size:0.85rem;">National Cyber Investigation Center — Trainee Login</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('auth.login') }}">
+      <div class="form-group">
+        <label for="identifier">Username or Email</label>
+        <input type="text" id="identifier" name="identifier" placeholder="agent007 or you@example.com" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+        <p class="form-hint text-center" style="text-align:right;"><a href="{{ url_for('auth.forgot_password') }}">Forgot password?</a></p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">🔓 Enter Investigation Center</button>
+    </form>
+
+    <p class="text-center muted mt-16" style="font-size:0.85rem;">
+      New trainee? <a href="{{ url_for('auth.register') }}">Create an account</a>
+    </p>
+
+    <div class="divider"></div>
+    <p class="text-center muted" style="font-size:0.75rem;">
+      Demo account: <span class="mono">demo</span> / <span class="mono">demo1234</span>
+    </p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{
+  "id": 7,
+  "title": "The Airport Evil Twin Wi-Fi",
+  "category": "Wi-Fi Attacks",
+  "difficulty": "Intermediate",
+  "briefing": "A business traveller connected to 'free airport Wi-Fi' while waiting for a flight and checked his email and bank account. Days later, his email account showed signs of unauthorised access. Examine the network evidence to uncover the attack.",
+  "complainant": {
+    "name": "Vikram Desai",
+    "statement": "I was at the airport with a long layover, so I connected to a Wi-Fi network called 'Airport_Free_WiFi' to check emails and my bank balance. A few days later I noticed login alerts from my email account from a location I've never been to."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "network",
+      "label": "Wi-Fi Networks Detected at the Time",
+      "icon": "📡",
+      "fields": {
+        "networks": [
+          "Airport_Free_WiFi -- [[no_password::Open network, no password required]]",
+          "Airport_Free_Wifi -- [[lookalike_name::Nearly identical name, different capitalisation, also open]]",
+          "Airport_Official_Secure -- WPA2 password-protected, listed on official airport signage"
+        ]
+      },
+      "clues": [
+        {"id": "no_password", "correct": true, "points": 10, "explanation": "Open networks with no password encrypt nothing -- anyone nearby with the right tools can potentially intercept your traffic."},
+        {"id": "lookalike_name", "correct": true, "points": 20, "explanation": "A second network with a near-identical, slightly different name is a classic 'Evil Twin' setup -- an attacker creating a fake hotspot to lure victims who don't read carefully."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "network",
+      "label": "Connection & Browsing Log",
+      "icon": "🖥️",
+      "fields": {
+        "log": "Device connected to: [[connected_to_twin::Airport_Free_Wifi (the lookalike network, NOT the genuine one)]]\n[[no_vpn::No VPN was active during the session.]]\nVisited: webmail login page, bank balance-check page (both over the intercepted connection)."
+      },
+      "clues": [
+        {"id": "connected_to_twin", "correct": true, "points": 20, "explanation": "Vikram connected to the fake lookalike network rather than the genuine airport Wi-Fi, putting his traffic through the attacker's equipment."},
+        {"id": "no_vpn", "correct": true, "points": 10, "explanation": "Without a VPN, traffic on an untrusted network is far more exposed to interception, especially on any pages not using strong end-to-end protections."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "email",
+      "label": "Login Alert Email",
+      "icon": "📧",
+      "fields": {
+        "from": "no-reply@email-provider.com (genuine alert)",
+        "subject": "New sign-in detected",
+        "body": "[[unfamiliar_location::A new sign-in was detected from a location and device you don't normally use, shortly after your airport layover.]]"
+      },
+      "clues": [
+        {"id": "unfamiliar_location", "correct": true, "points": 15, "explanation": "A login from an unfamiliar location shortly after using the suspicious airport network strongly suggests credentials were intercepted or a session was hijacked during that session."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "An opportunistic attacker operating a portable Wi-Fi hotspot device near the terminal gate, broadcasting a lookalike network name to intercept traffic from distracted travellers.",
+    "method": "An 'Evil Twin' Wi-Fi attack -- a fake hotspot with a near-identical name to a legitimate network, used to intercept unencrypted traffic and potentially harvest login sessions."
+  },
+  "quiz": [
+    {
+      "q": "What is an 'Evil Twin' Wi-Fi attack?",
+      "options": ["A virus that duplicates files", "A fake Wi-Fi hotspot with a name nearly identical to a legitimate one, designed to intercept traffic", "Two routers in the same building", "A type of ransomware"],
+      "answer": 1,
+      "explain": "An Evil Twin mimics a trusted network's name to trick devices into connecting to attacker-controlled equipment instead."
+    },
+    {
+      "q": "Why is an open (no password) Wi-Fi network riskier than a WPA2-protected one?",
+      "options": ["It's slower", "Traffic isn't encrypted, making it easier to intercept", "It uses more battery", "There's no real difference"],
+      "answer": 1,
+      "explain": "Open networks don't encrypt traffic at the Wi-Fi layer, increasing the risk that data sent over them can be intercepted by others on the same network."
+    },
+    {
+      "q": "What extra protection could have reduced Vikram's risk even if he connected to the fake network?",
+      "options": ["Turning up his screen brightness", "Using a VPN to encrypt his traffic end-to-end", "Closing unrelated apps", "Charging his phone fully first"],
+      "answer": 1,
+      "explain": "A VPN encrypts your traffic regardless of the network's own security, significantly reducing what an Evil Twin attacker can see."
+    },
+    {
+      "q": "How can travellers verify they're joining the GENUINE official Wi-Fi network?",
+      "options": ["Pick whichever network has the strongest signal", "Confirm the exact network name and any password against official airport signage or staff", "Join any network with 'free' in the name", "Choose the one listed first"],
+      "answer": 1,
+      "explain": "Always verify the exact official network name/password through trusted signage or staff rather than guessing from similar-looking options."
+    },
+    {
+      "q": "What should you avoid doing on any public/untrusted Wi-Fi network?",
+      "options": ["Reading news articles", "Logging into sensitive accounts like banking or email without extra protection (e.g. VPN)", "Checking the weather", "Listening to music"],
+      "answer": 1,
+      "explain": "Sensitive logins (banking, email) carry the highest risk on untrusted networks -- avoid them, or use a VPN if you must."
+    }
+  ],
+  "learning": {
+    "what_happened": "Vikram connected to a fake 'Evil Twin' Wi-Fi network with a name nearly identical to the airport's genuine free Wi-Fi. His unencrypted browsing session (with no VPN) was likely intercepted, leading to unauthorised access to his email account days later.",
+    "why": "Evil Twin attacks succeed because most people don't carefully verify exact network names, and free public Wi-Fi feels routine and low-risk, lowering normal caution around sensitive logins.",
+    "prevention": [
+      "Always verify the exact official Wi-Fi network name with venue staff or signage.",
+      "Use a VPN whenever connecting to public Wi-Fi.",
+      "Avoid logging into sensitive accounts (banking, primary email) on public networks if possible.",
+      "Turn off auto-connect to open Wi-Fi networks on your devices."
+    ],
+    "best_practices": [
+      "Prefer your mobile data/hotspot over public Wi-Fi for sensitive tasks when available.",
+      "Enable 2FA on important accounts so a stolen password alone isn't enough to log in.",
+      "Regularly review your account's 'recent login activity' to catch unauthorised access early."
+    ]
+  }
+}

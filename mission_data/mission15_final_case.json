@@ -1,0 +1,134 @@
+{
+  "id": 15,
+  "title": "Final Mega Investigation: Operation Phantom Wallet",
+  "category": "Digital Forensics",
+  "difficulty": "Expert",
+  "briefing": "Cybercrime analysts have linked a string of seemingly unrelated cases -- phishing emails, OTP fraud calls, a malicious QR code, a fake Wi-Fi hotspot, and a crypto laundering trail -- to a single organised syndicate codenamed 'Phantom Wallet'. As lead investigator, you must connect ALL the evidence across every vector to identify the operation and shut it down.",
+  "complainant": {
+    "name": "Cyber Crime Cell -- Multi-Case Task Force",
+    "statement": "Over the last two months, 200+ victims have reported financial losses with strikingly similar patterns: a phishing email, a fraudulent call, or a fake QR code, followed by funds disappearing through cryptocurrency wallets that all eventually converge. We believe this is one coordinated syndicate, not isolated incidents. This is the final case -- connect every thread."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "email",
+      "label": "Phishing Template Used at Scale",
+      "icon": "📧",
+      "fields": {
+        "from": "alerts@[[shared_domain::secure-verify-alerts.net]]",
+        "subject": "Account Verification Required -- Immediate Action",
+        "body": "Dear Customer,\n\n[[mass_template::This exact email template, with only the bank/company logo swapped, was sent to victims of at least 4 different earlier cases in this syndicate's campaign.]]\n\nClick here to verify within 24 hours to avoid suspension."
+      },
+      "clues": [
+        {"id": "shared_domain", "correct": true, "points": 15, "explanation": "The same phishing domain infrastructure appearing across multiple unrelated victim reports is strong evidence of a single, organised operation rather than separate lone scammers."},
+        {"id": "mass_template", "correct": true, "points": 15, "explanation": "Reusing one phishing template across multiple brands/targets at scale is a hallmark of an industrialised phishing operation, not opportunistic individual attackers."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "call_log",
+      "label": "OTP Fraud Call Pattern",
+      "icon": "📞",
+      "fields": {
+        "log": "[[same_script::Call transcripts from 6 separate OTP fraud victims show the nearly word-for-word same script: 'urgent card block', 'just verification, not a transaction'.]]\nCalls traced to a [[call_center_pattern::cluster of VOIP numbers rotating every few days, consistent with an organised call centre operation]]."
+      },
+      "clues": [
+        {"id": "same_script", "correct": true, "points": 15, "explanation": "Identical scripted language across unrelated victims is strong evidence of a centrally trained, organised operation rather than independent scammers improvising."},
+        {"id": "call_center_pattern", "correct": true, "points": 10, "explanation": "Rotating VOIP number clusters are consistent with an organised scam call centre operation designed to evade number-blocking by victims and carriers."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "qr",
+      "label": "Malicious QR Code Network",
+      "icon": "🔲",
+      "fields": {
+        "source": "Recovered from multiple street-vendor victim reports across 3 different cities",
+        "decoded_content": "[[shared_qr_infra::All recovered QR codes decode to collect-request UPI links using sequential, similarly-formatted VPA handles (e.g. pay8821@upi, pay8822@upi, pay8834@upi).]]",
+        "scan_context": "Pattern suggests bulk-generated fraudulent UPI handles distributed to multiple field operatives."
+      },
+      "clues": [
+        {"id": "shared_qr_infra", "correct": true, "points": 15, "explanation": "Sequentially numbered, similarly-formatted fraudulent UPI handles across multiple cities indicate centrally bulk-generated infrastructure distributed to many operatives -- a clear sign of organised, not individual, crime."}
+      ]
+    },
+    {
+      "id": "ev4",
+      "type": "network",
+      "label": "Fake Wi-Fi Hotspot Equipment",
+      "icon": "📡",
+      "fields": {
+        "log": "Portable Wi-Fi hotspot device recovered near a transit hub broadcasting '[[evil_twin_match::Airport_Free_Wifi]]', matching the lookalike network name from an earlier Evil Twin case.\n[[device_logs::Device logs show intercepted login sessions for at least 30 different victims over 2 weeks of operation.]]"
+      },
+      "clues": [
+        {"id": "evil_twin_match", "correct": true, "points": 15, "explanation": "The exact same lookalike network name used in an earlier individual case appearing on recovered syndicate equipment directly links that earlier case to this larger operation."},
+        {"id": "device_logs", "correct": true, "points": 10, "explanation": "Evidence of dozens of intercepted sessions confirms this was an industrial-scale interception operation, not a one-off incident."}
+      ]
+    },
+    {
+      "id": "ev5",
+      "type": "wallet",
+      "label": "Converging Cryptocurrency Trail",
+      "icon": "🪙",
+      "fields": {
+        "trail": [
+          "[[convergence::Funds from the phishing, OTP, QR, and Wi-Fi interception cases were all eventually traced into the SAME small cluster of cryptocurrency wallets, after passing through mixing services.]]",
+          "[[final_exchange::The final consolidated wallet cashed out through one specific overseas exchange account on 4 separate occasions over 2 months.]]"
+        ]
+      },
+      "clues": [
+        {"id": "convergence", "correct": true, "points": 20, "explanation": "All four seemingly unrelated fraud vectors funnelling into the SAME final wallet cluster is the single strongest piece of evidence proving this is one coordinated syndicate, not coincidence."},
+        {"id": "final_exchange", "correct": true, "points": 15, "explanation": "A repeated cash-out pattern through one specific exchange account is the most actionable lead for law enforcement, since regulated exchanges can be compelled to provide KYC identity records tied to that account."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "'Phantom Wallet' -- a multi-vector organised cybercrime syndicate running phishing, vishing (OTP calls), QR fraud, and Wi-Fi interception operations in parallel, laundering all proceeds through a shared cryptocurrency wallet cluster and a single recurring overseas exchange cash-out account.",
+    "method": "Coordinated, industrialised cybercrime across phishing, OTP/vishing, QR fraud, and Wi-Fi interception vectors, unified by shared infrastructure (templates, scripts, UPI handle patterns) and a converging cryptocurrency laundering trail."
+  },
+  "quiz": [
+    {
+      "q": "What was the single strongest piece of evidence proving these were NOT separate, unrelated incidents?",
+      "options": ["All victims lived in the same city", "Funds from every fraud vector converged into the same small cluster of cryptocurrency wallets", "All victims used the same bank", "The scams happened on the same day"],
+      "answer": 1,
+      "explain": "Independent fraud vectors funnelling into the same final wallet cluster is extremely strong evidence of one coordinated operation behind them all."
+    },
+    {
+      "q": "Why does reusing the exact same phishing email template and call script across many victims actually help investigators?",
+      "options": ["It doesn't help at all", "It reveals a centralised, organised operation and creates a fingerprint investigators can match across cases", "It makes the scam more convincing", "It speeds up victim recovery automatically"],
+      "answer": 1,
+      "explain": "Identical templates/scripts act like a fingerprint, allowing investigators to link seemingly separate cases to the same organised group."
+    },
+    {
+      "q": "Why is the final cryptocurrency exchange cash-out point often the most actionable lead, even after mixing services are used?",
+      "options": ["Exchanges have no rules", "Regulated exchanges often require identity verification (KYC), which can link the account to a real identity", "It's the fastest step to investigate", "Mixing services are illegal to use"],
+      "answer": 1,
+      "explain": "While mixers obscure the blockchain trail, the final conversion to spendable currency at a regulated exchange often requires identity verification -- a critical opportunity for investigators."
+    },
+    {
+      "q": "What does finding the EXACT same lookalike Wi-Fi network name on recovered syndicate equipment prove?",
+      "options": ["Nothing useful", "It directly links a previously 'isolated' victim case to this larger organised syndicate", "It proves the equipment was stolen", "It proves the victim lied"],
+      "answer": 1,
+      "explain": "Matching a unique identifying detail (the exact fake network name) from an earlier case to recovered syndicate equipment provides a direct evidentiary link between cases."
+    },
+    {
+      "q": "As a citizen, what is the SINGLE most universally useful habit across ALL the scam types you've investigated in CyberShield (phishing, OTP, QR, fake websites, social engineering, ransomware, crypto fraud)?",
+      "options": ["Trusting urgent requests immediately", "Pausing to independently verify any unexpected, urgent, or too-good-to-be-true request before acting -- through a separate trusted channel", "Sharing OTPs quickly to resolve issues fast", "Clicking links to 'check' if they're safe"],
+      "answer": 1,
+      "explain": "Across every single case in this simulator, the common defence was the same: pause, independently verify through a separate trusted channel, and never let urgency or authority override careful verification. This single habit defeats almost every scam pattern you've investigated."
+    }
+  ],
+  "learning": {
+    "what_happened": "Investigators connected five seemingly separate fraud cases -- a phishing email campaign, an OTP fraud call pattern, a malicious QR code network, a fake Wi-Fi interception operation, and a converging cryptocurrency laundering trail -- and proved they were all run by one organised syndicate, 'Phantom Wallet', based on shared infrastructure and a single converging financial trail.",
+    "why": "Organised cybercrime syndicates achieve scale precisely by reusing infrastructure (templates, scripts, fraudulent account patterns) across many victims and consolidating proceeds through shared laundering channels -- the same patterns that make them efficient also create the evidentiary links that bring them down.",
+    "prevention": [
+      "Apply everything learned across this simulator: verify senders, never share OTPs/PINs, check URLs and HTTPS, use VPNs on public Wi-Fi, and be skeptical of urgency, secrecy, and guaranteed returns.",
+      "Report ALL suspicious activity (even small losses) -- individually 'minor' cases often connect to much larger organised operations once cross-referenced.",
+      "Support coordinated reporting (cybercrime.gov.in, 1930) since linking smaller cases is exactly how large syndicates eventually get identified and dismantled."
+    ],
+    "best_practices": [
+      "Cybercrime investigation increasingly relies on connecting patterns across many individually 'small' cases, not just solving them in isolation.",
+      "International cooperation with cryptocurrency exchanges and law enforcement is often essential for the final identification and takedown of organised syndicates.",
+      "Continuous public cyber-awareness (exactly like this simulator!) reduces the overall pool of successful victims an organised syndicate can exploit."
+    ]
+  }
+}

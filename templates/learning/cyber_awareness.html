@@ -1,0 +1,27 @@
+{% extends "layouts/base.html" %}
+{% block title %}Training Academy{% endblock %}
+{% block content %}
+
+<h1 class="mb-8">🎓 Training Academy</h1>
+<p class="muted mb-24">Every concept CyberShield teaches, in one place. Read up, then put it into practice in a mission.</p>
+
+<div class="grid grid-cols-3">
+  {% for t in topics %}
+  <div class="card fade-in-up">
+    <h3 class="mb-8">{{ t.title }}</h3>
+    <p class="muted" style="font-size:0.86rem;">{{ t.summary }}</p>
+    {% if t.mission_id %}
+    <a href="{{ url_for('missions.mission_details', mission_id=t.mission_id) }}" class="btn btn-sm btn-ghost mt-16">Practice in Mission {{ t.mission_id }} →</a>
+    {% else %}
+    <a href="{{ url_for('lab.home') }}" class="btn btn-sm btn-ghost mt-16">Try it in the Cyber Lab →</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card mt-24 text-center">
+  <p class="muted">Still have a question? Ask <strong style="color:var(--cyan);">Cyber Buddy</strong>, our 24/7 chatbot assistant.</p>
+  <a href="{{ url_for('chatbot.view') }}" class="btn btn-primary mt-8">🤖 Chat with Cyber Buddy</a>
+</div>
+
+{% endblock %}

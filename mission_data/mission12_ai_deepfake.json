@@ -1,0 +1,114 @@
+{
+  "id": 12,
+  "title": "The Deepfake Video Call Scam",
+  "category": "Social Engineering",
+  "difficulty": "Expert",
+  "briefing": "A finance manager received a video call from someone who looked and sounded exactly like his company's CEO, urgently instructing him to wire funds for a 'confidential acquisition'. He complied -- but the real CEO had never made that call. Investigate the call recording and metadata to expose the deepfake.",
+  "complainant": {
+    "name": "Sanjay Kapoor (Finance Manager, Velocity Logistics)",
+    "statement": "I got a video call that looked exactly like our CEO, Mr. Mehta -- same face, same voice, even his usual way of speaking. He said it was an urgent, confidential acquisition and told me to wire ₹38 lakhs to a new account immediately, swearing me to secrecy. I did it. Later I found out the real Mr. Mehta was in a board meeting the entire time and never made that call."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "social",
+      "label": "Video Call Recording Analysis",
+      "icon": "🎥",
+      "fields": {
+        "messages": [
+          "[[lighting_inconsistency::Forensic review showed subtle lighting inconsistencies around the face that don't match the rest of the video background.]]",
+          "[[blink_pattern::The person in the video blinked far less frequently than a real human typically does -- a known artifact of some deepfake generation techniques.]]",
+          "[[audio_call_only::Call quality degraded conveniently whenever Sanjay asked a clarifying question, with the 'CEO' citing 'bad network' to cut detailed conversation short.]]"
+        ]
+      },
+      "clues": [
+        {"id": "lighting_inconsistency", "correct": true, "points": 15, "explanation": "Subtle lighting/shadow mismatches around the face are a common forensic indicator of AI-generated or face-swapped video content."},
+        {"id": "blink_pattern", "correct": true, "points": 15, "explanation": "Unnatural blink rates have historically been a detectable artifact in deepfake videos, though detection techniques continue to evolve as the technology improves."},
+        {"id": "audio_call_only", "correct": true, "points": 15, "explanation": "Conveniently cutting short any detailed back-and-forth (citing technical issues) is a common scammer tactic to avoid being caught out by follow-up questions a real deepfake couldn't convincingly answer live."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "social",
+      "label": "Secrecy & Urgency Tactics Used",
+      "icon": "🤫",
+      "fields": {
+        "messages": [
+          "[[secrecy_demand::'This is strictly confidential -- do not discuss this with anyone else in the company until the deal is announced.']]",
+          "[[bypass_process::'Skip the usual approval process this time, I'm personally authorising it directly with you.']]",
+          "[[new_account::Funds were directed to a bank account never used in any previous company transaction.]]"
+        ]
+      },
+      "clues": [
+        {"id": "secrecy_demand", "correct": true, "points": 15, "explanation": "Demanding secrecy prevents the victim from verifying the request with colleagues or following normal checks -- a major red flag in any unusual financial request."},
+        {"id": "bypass_process", "correct": true, "points": 15, "explanation": "Legitimate executives don't personally bypass established financial controls -- this is a deliberate attempt to circumvent safeguards designed to catch exactly this kind of fraud."},
+        {"id": "new_account", "correct": true, "points": 10, "explanation": "A brand-new, never-used recipient account for a large 'urgent' transfer is a strong fraud indicator regardless of who appears to be requesting it."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "social",
+      "label": "Source Material Used for the Deepfake",
+      "icon": "📹",
+      "fields": {
+        "messages": [
+          "[[public_footage::The real CEO frequently appears in public conference talks and earnings calls, posted publicly on YouTube and the company website -- providing ample footage/audio to train a deepfake model.]]"
+        ]
+      },
+      "clues": [
+        {"id": "public_footage", "correct": true, "points": 10, "explanation": "Publicly available video/audio of executives (interviews, conference talks) provides exactly the kind of training data attackers use to create convincing deepfakes -- a growing corporate risk."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "An organised business-email/video-compromise fraud operation using AI deepfake technology, trained on the real CEO's publicly available conference and interview footage, targeting finance staff with authority to move large sums.",
+    "method": "An AI-generated deepfake video/voice call impersonating a real executive, combined with urgency and secrecy social engineering to bypass standard financial verification processes."
+  },
+  "quiz": [
+    {
+      "q": "What forensic artifact is mentioned as a common (though evolving) sign of deepfake video?",
+      "options": ["Perfect picture quality", "Unnatural blink patterns and subtle lighting inconsistencies", "Background music", "Slow internet speed"],
+      "answer": 1,
+      "explain": "Unnatural blinking and lighting mismatches have historically been used to detect deepfakes, though detection techniques must constantly evolve as deepfake quality improves."
+    },
+    {
+      "q": "Why did the scammer demand 'strict confidentiality' about the request?",
+      "options": ["Company policy requires it", "To prevent the victim from verifying the request with colleagues, who might catch the fraud", "It's standard practice for acquisitions", "To protect the CEO's privacy"],
+      "answer": 1,
+      "explain": "Secrecy demands isolate the victim from anyone who might raise doubts or follow normal verification steps -- a hallmark of social engineering."
+    },
+    {
+      "q": "What should Sanjay have done before wiring such a large, unusual amount?",
+      "options": ["Wired it immediately since it was the CEO", "Independently verified the request through a separate, known channel (e.g. calling the CEO's official number or checking with another executive)", "Asked the caller for more video proof only", "Nothing differently"],
+      "answer": 1,
+      "explain": "Independent verification through a separate, trusted channel -- never the same channel making the urgent request -- is the most reliable defence against impersonation fraud, deepfake or otherwise."
+    },
+    {
+      "q": "Why are senior executives increasingly at risk of deepfake impersonation?",
+      "options": ["They use weak passwords", "Their faces and voices are often publicly available from interviews/conference talks, providing training material for deepfakes", "They travel often", "They have larger offices"],
+      "answer": 1,
+      "explain": "Publicly available footage of executives gives attackers ample material to train convincing deepfake models -- a risk that grows as more content is published online."
+    },
+    {
+      "q": "Why is 'bypassing the usual approval process' such a serious red flag?",
+      "options": ["It saves time, which is good", "Approval processes exist specifically to catch fraudulent or mistaken large transactions -- bypassing them removes that safety net", "It's normal for executives to do this often", "It has no real significance"],
+      "answer": 1,
+      "explain": "Financial controls and multi-person approval processes exist precisely to prevent fraud like this -- any request to skip them, regardless of who appears to be asking, deserves serious scrutiny."
+    }
+  ],
+  "learning": {
+    "what_happened": "Attackers used an AI deepfake video/voice call impersonating Velocity Logistics' real CEO, built from his publicly available conference footage, to pressure the finance manager into wiring ₹38 lakhs to a new account -- bypassing normal approval processes under a demand for secrecy.",
+    "why": "Deepfake technology has advanced enough to convincingly mimic real people's appearance and voice, and combined with classic urgency/secrecy/authority social engineering, it can bypass even experienced employees' normal scrutiny.",
+    "prevention": [
+      "Always independently verify unusual high-value financial requests through a separate, trusted communication channel.",
+      "Maintain strict multi-person approval processes for large transfers, with no exceptions -- even for 'the CEO personally'.",
+      "Be suspicious of any request demanding secrecy or urgency that bypasses normal procedures.",
+      "Train finance/executive staff specifically about deepfake-based business fraud risks."
+    ],
+    "best_practices": [
+      "Establish a pre-agreed verification method (e.g. a code word or callback procedure) for sensitive executive requests.",
+      "Limit unnecessary public exposure of extensive executive video/audio where possible.",
+      "Report suspected deepfake fraud immediately to your bank, IT security team, and cybercrime.gov.in / 1930."
+    ]
+  }
+}

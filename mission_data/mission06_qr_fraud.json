@@ -1,0 +1,96 @@
+{
+  "id": 6,
+  "title": "The Malicious QR Code",
+  "category": "QR Code Fraud",
+  "difficulty": "Intermediate",
+  "briefing": "A street vendor scanned a QR code a 'customer' showed him to 'receive' a payment for goods sold -- but his account was debited instead. Investigate the QR code evidence and transaction trail to understand this increasingly common scam.",
+  "complainant": {
+    "name": "Manoj Yadav (Street Vendor)",
+    "statement": "A customer bought vegetables worth ₹350 and showed me a QR code on his phone saying 'scan this to get your payment, it's faster.' I scanned it on my UPI app and entered my PIN as the screen asked, but instead of receiving money, ₹4,500 got deducted from my account!"
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "qr",
+      "label": "QR Code Shown by 'Customer'",
+      "icon": "🔲",
+      "fields": {
+        "source": "Displayed on the customer's own phone screen (not a printed/official vendor QR code)",
+        "decoded_content": "[[collect_qr::upi://pay?am=4500&cu=INR&mode=collect&pa=stranger882@upi]]",
+        "scan_context": "[[pin_required::App prompted for UPI PIN entry immediately after scanning, to 'confirm receipt'.]]"
+      },
+      "clues": [
+        {"id": "collect_qr", "correct": true, "points": 20, "explanation": "The decoded QR data shows 'mode=collect' with an amount of ₹4,500 -- this QR code was engineered to REQUEST a payment from the scanner, not deliver one."},
+        {"id": "pin_required", "correct": true, "points": 20, "explanation": "Just like with collect requests, needing to enter a PIN after scanning a QR code to 'receive' money is the key giveaway of this scam -- receiving money never requires a PIN."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "transaction",
+      "label": "UPI Transaction Record",
+      "icon": "🧾",
+      "fields": {
+        "lines": [
+          "Debited ₹4,500 to [[stranger_vpa::stranger882@upi -- a UPI ID never used in any prior transaction]]",
+          "Transaction type: [[collect_type::Collect Request -- Approved]]",
+          "No payment of ₹350 (the actual vegetable sale amount) was ever received from this customer."
+        ]
+      },
+      "clues": [
+        {"id": "stranger_vpa", "correct": true, "points": 10, "explanation": "Funds went to a completely unfamiliar UPI ID with no transaction history -- a common sign of a scam recipient account."},
+        {"id": "collect_type", "correct": true, "points": 10, "explanation": "The official transaction type field confirms this was a 'Collect Request', proving Manoj approved an outgoing payment, not an incoming one."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "A roving scammer targeting small vendors at markets, using freshly created throwaway UPI handles (like 'stranger882@upi') specifically engineered for collect-request QR scams.",
+    "method": "A manipulated QR code encoding a 'collect' (payment request) instead of a genuine receive code, exploiting the vendor's assumption that scanning a QR always means getting paid."
+  },
+  "quiz": [
+    {
+      "q": "What's the key difference between a genuine 'receive payment' QR code and the one in this case?",
+      "options": ["Color of the QR code", "The decoded data showed 'mode=collect', meaning it requests payment rather than delivering it", "QR code size", "Nothing, they are identical"],
+      "answer": 1,
+      "explain": "A 'collect' mode QR/link is a request for payment. Genuine receive QR codes never require PIN entry."
+    },
+    {
+      "q": "Why did the app ask Manoj for his UPI PIN right after scanning?",
+      "options": ["It's required to view the amount", "Because the QR encoded a payment request that needed his approval to send money out", "It's a standard security feature for all scans", "To verify his identity for the vendor program"],
+      "answer": 1,
+      "explain": "PIN entry is only ever needed to authorise an OUTGOING payment -- scanning to genuinely receive money never asks for a PIN."
+    },
+    {
+      "q": "What should vendors do before scanning a QR code shown by a customer (instead of their own printed QR)?",
+      "options": ["Scan it immediately to save time", "Be suspicious of customer-shown QR codes for 'receiving' payment, and verify the amount/direction before approving anything", "Ask for a discount", "Nothing, all QR codes are safe"],
+      "answer": 1,
+      "explain": "Vendors should primarily use their OWN printed/official QR code to receive payments, and treat customer-displayed QR codes for 'receiving money' with suspicion."
+    },
+    {
+      "q": "What detail in the transaction record proved this was fraud, not a banking error?",
+      "options": ["The amount was round", "The transaction type was logged as 'Collect Request -- Approved'", "It happened on a weekday", "The vendor's account number"],
+      "answer": 1,
+      "explain": "The transaction type log explicitly shows it was a collect (payment) request that Manoj approved, confirming how the fraud technically occurred."
+    },
+    {
+      "q": "What is the safest habit for any UPI user to avoid this scam?",
+      "options": ["Always read the on-screen amount and direction (pay vs receive) carefully before entering a PIN, for ANY QR scan", "Always scan quickly to avoid awkward pauses", "Trust any QR code a customer shows", "Disable UPI notifications"],
+      "answer": 0,
+      "explain": "Reading exactly what the app says you're about to do (and the amount) before entering your PIN is the single best defence against this scam."
+    }
+  ],
+  "learning": {
+    "what_happened": "A scammer showed Manoj a QR code that, when scanned, triggered a 'collect request' for ₹4,500 instead of paying him for his ₹350 sale. Believing he needed his PIN to 'receive' the money, Manoj approved the request and lost funds.",
+    "why": "Most people assume scanning ANY QR code at a point of sale results in receiving money, and don't realise UPI QR codes can also be engineered to request payment -- a gap scammers exploit deliberately.",
+    "prevention": [
+      "Use your OWN official printed/displayed QR code to receive payments -- be wary of QR codes shown to you by the payer.",
+      "Always read the on-screen transaction direction and amount before entering your PIN.",
+      "Remember: receiving money never requires your UPI PIN.",
+      "If unsure, ask the customer to pay via cash or a method you control fully."
+    ],
+    "best_practices": [
+      "Small vendors should display their own static QR code prominently rather than scanning others' codes.",
+      "Report fraudulent QR transactions immediately to your bank/UPI provider and at cybercrime.gov.in or 1930.",
+      "Periodically review your UPI app's 'collect request' settings -- some apps allow disabling them entirely if you rarely use the feature."
+    ]
+  }
+}

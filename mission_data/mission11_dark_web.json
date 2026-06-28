@@ -1,0 +1,110 @@
+{
+  "id": 11,
+  "title": "The Dark Web Marketplace",
+  "category": "Digital Forensics",
+  "difficulty": "Advanced",
+  "briefing": "Following up on the NimbusHR breach, investigators must trace the dark web marketplace listing further to identify the payment trail and marketplace patterns used to monetise stolen data.",
+  "complainant": {
+    "name": "Cyber Crime Cell (Internal Case Escalation)",
+    "statement": "We've confirmed the NimbusHR data is being sold on a known dark web marketplace. We need a deeper trace of the listing, payment method, and marketplace operator patterns to support a coordinated takedown."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "social",
+      "label": "Marketplace Listing Details",
+      "icon": "🛒",
+      "fields": {
+        "messages": [
+          "[[escrow_system::Marketplace uses a built-in 'escrow' system holding buyer payment until the buyer confirms the data is genuine.]]",
+          "[[reputation_score::Seller has a 'reputation score' of 4.8/5 from 120 completed sales, encouraging buyer trust in stolen-data transactions.]]",
+          "Listing accepts payment only in cryptocurrency (Monero preferred, citing 'better privacy than Bitcoin')."
+        ]
+      },
+      "clues": [
+        {"id": "escrow_system", "correct": true, "points": 15, "explanation": "Dark web marketplaces often mimic legitimate e-commerce features (like escrow) to build trust between criminal buyers and sellers, making these markets disturbingly efficient."},
+        {"id": "reputation_score", "correct": true, "points": 10, "explanation": "Reputation systems indicate this seller has likely sold stolen data many times before -- a pattern investigators can use to identify the scale of their operation."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "wallet",
+      "label": "Cryptocurrency Payment Trail",
+      "icon": "🪙",
+      "fields": {
+        "trail": [
+          "[[monero_use::Monero (XMR) was specifically requested, which uses stronger built-in privacy features than Bitcoin, making transactions much harder to trace on the public blockchain.]]",
+          "Marketplace-held escrow wallet shows incoming payments from 17 different buyer wallets in the past month.",
+          "[[exchange_offramp::Funds were eventually moved to a cryptocurrency exchange account for conversion to traditional currency.]]"
+        ]
+      },
+      "clues": [
+        {"id": "monero_use", "correct": true, "points": 20, "explanation": "Privacy-focused cryptocurrencies like Monero are deliberately chosen by criminals because their transaction details are much harder for investigators to trace than Bitcoin's public ledger."},
+        {"id": "exchange_offramp", "correct": true, "points": 15, "explanation": "The point where criminal funds are converted back to usable currency through an exchange is often the most valuable lead for investigators, since regulated exchanges may require identity verification (KYC)."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "network",
+      "label": "Marketplace Server Footprint",
+      "icon": "🌐",
+      "fields": {
+        "log": "[[tor_hosting::Marketplace is hosted as a Tor hidden service (.onion address), masking its real server location.]]\n[[mirror_sites::Operators maintain several 'mirror' onion addresses in case one is seized or goes offline.]]\nLaw enforcement international cooperation request filed to identify the exchange account used in the cash-out step."
+      },
+      "clues": [
+        {"id": "tor_hosting", "correct": true, "points": 15, "explanation": "Tor hidden services obscure the server's real-world location and operator identity, which is why dark web investigations require specialised techniques rather than standard IP tracing."},
+        {"id": "mirror_sites", "correct": true, "points": 10, "explanation": "Maintaining multiple mirror addresses is a resilience tactic criminal marketplaces use to survive takedown attempts on any single address."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "An established dark web marketplace seller with a long sales history, operating via Tor with privacy-coin payments -- final identification likely depends on the cryptocurrency exchange KYC data obtained through the cash-out trail.",
+    "method": "Selling breached data via a dark web marketplace using escrow and reputation systems for buyer trust, privacy-coin payments to resist blockchain tracing, and Tor hosting to hide server location."
+  },
+  "quiz": [
+    {
+      "q": "Why do dark web marketplaces use 'escrow' and 'reputation' systems, even for illegal sales?",
+      "options": ["It's required by law", "To build trust between criminal buyers and sellers, making transactions more efficient", "For tax purposes", "It's purely decorative"],
+      "answer": 1,
+      "explain": "Even illegal marketplaces need a trust mechanism since buyers can't use normal legal recourse if scammed -- escrow and reputation systems fill that role."
+    },
+    {
+      "q": "Why did the seller specifically request Monero (XMR) instead of Bitcoin?",
+      "options": ["Monero is more popular generally", "Monero has stronger built-in privacy features that make transactions much harder to trace", "Bitcoin isn't accepted on dark web markets", "Monero has lower fees only"],
+      "answer": 1,
+      "explain": "Monero's privacy design obscures sender, receiver, and amount details far more than Bitcoin's transparent public ledger, which criminals exploit specifically to resist tracing."
+    },
+    {
+      "q": "Why is the cryptocurrency exchange 'cash-out' step often the most valuable lead for investigators?",
+      "options": ["It's the fastest step", "Regulated exchanges often require identity verification (KYC), creating a potential link to a real identity", "Exchanges are illegal", "It has no investigative value"],
+      "answer": 1,
+      "explain": "While the dark web/blockchain side can be heavily obscured, converting funds back to usable currency at a regulated exchange often requires real identity verification -- a key opportunity to identify suspects."
+    },
+    {
+      "q": "What is a Tor hidden service ('.onion' address) used for in this context?",
+      "options": ["Faster page loading", "Hosting a website while hiding its real server location and operator identity", "Better video streaming", "Free web hosting"],
+      "answer": 1,
+      "explain": "Tor hidden services route traffic through multiple relays, making it very difficult to trace a site back to its physical server or operator."
+    },
+    {
+      "q": "Why do dark web marketplace operators maintain multiple 'mirror' addresses?",
+      "options": ["For better search engine ranking", "To remain accessible if one address is seized or taken down by authorities", "It's a technical requirement of Tor", "To offer different products at each address"],
+      "answer": 1,
+      "explain": "Mirrors provide resilience against law enforcement takedowns -- if one onion address is seized, the marketplace can continue operating from another."
+    }
+  ],
+  "learning": {
+    "what_happened": "Stolen NimbusHR data was sold on a Tor-hosted dark web marketplace using an escrow and reputation system to build criminal buyer trust, with payments made in privacy-focused Monero specifically to resist blockchain tracing.",
+    "why": "Dark web marketplaces have evolved sophisticated trust and anonymity mechanisms (escrow, reputation, privacy coins, Tor hosting, mirror sites) precisely because their participants cannot rely on legal protections, making investigation genuinely difficult and specialised.",
+    "prevention": [
+      "Organisations should focus on preventing breaches in the first place (see Mission 10) since data, once sold, is extremely difficult to fully contain.",
+      "Individuals should monitor for their data appearing in known breach databases (e.g. via reputable breach-checking services).",
+      "Use unique passwords per service so one breached site doesn't compromise your other accounts."
+    ],
+    "best_practices": [
+      "Law enforcement collaboration across countries and with cryptocurrency exchanges is often essential for these investigations.",
+      "Organisations should have legal/PR breach-response plans ready, since dark web sales may surface publicly.",
+      "Security researchers and law enforcement increasingly monitor known marketplaces for early breach detection."
+    ]
+  }
+}

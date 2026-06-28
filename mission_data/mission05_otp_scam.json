@@ -1,0 +1,103 @@
+{
+  "id": 5,
+  "title": "The Fake Bank Call OTP Scam",
+  "category": "OTP Fraud",
+  "difficulty": "Intermediate",
+  "briefing": "An elderly retiree received a call from someone claiming to be a bank officer, warning that his debit card would be blocked unless he 'verified' an OTP. He shared it, and ₹80,000 was withdrawn. Investigate the call log and messages to expose the scam.",
+  "complainant": {
+    "name": "Suresh Nair",
+    "statement": "A man called saying he was from my bank's card division and that my debit card would be blocked today unless I confirmed an OTP that would be sent to me. He sounded very professional and even knew my name and that I bank with this branch. I read out the OTP, and minutes later ₹80,000 was withdrawn."
+  },
+  "evidence": [
+    {
+      "id": "ev1",
+      "type": "call_log",
+      "label": "Phone Call Log",
+      "icon": "📞",
+      "fields": {
+        "log": "Incoming call from [[unknown_number::+91-XXXXX-12345 (not the bank's listed customer care number)]], duration 6 minutes 12 seconds.\nCaller claimed to be from '[[fake_designation::SBI Card Division, Senior Verification Officer]]'.\n[[knew_basic_info::Caller already knew Suresh's name and that he banks with SBI]] -- likely from a leaked/purchased data list, not because the call was genuine."
+      },
+      "clues": [
+        {"id": "unknown_number", "correct": true, "points": 15, "explanation": "Banks call from their official registered numbers (usually toll-free or listed on their website) -- not unlisted personal mobile numbers."},
+        {"id": "knew_basic_info", "correct": true, "points": 10, "explanation": "Scammers often have basic personal/banking details from data breaches or leaked lists, which makes them sound convincing -- this does NOT prove they are genuinely from the bank."},
+        {"id": "fake_designation", "correct": false, "points": 0, "explanation": "An official-sounding title alone proves nothing -- anyone can claim any designation over the phone."}
+      ]
+    },
+    {
+      "id": "ev2",
+      "type": "sms",
+      "label": "OTP Message Received",
+      "icon": "🔐",
+      "fields": {
+        "sender": "AD-SBIBNK",
+        "message": "[[real_otp_warning::Do NOT share this OTP with anyone, including bank staff.]] OTP for debit card transaction of ₹80,000 is 482931. Valid for 10 minutes."
+      },
+      "clues": [
+        {"id": "real_otp_warning", "correct": true, "points": 20, "explanation": "Every genuine OTP message explicitly warns you never to share it with anyone -- including people claiming to be bank staff. Suresh ignored this built-in warning."}
+      ]
+    },
+    {
+      "id": "ev3",
+      "type": "call_log",
+      "label": "What the Caller Said",
+      "icon": "🗣️",
+      "fields": {
+        "transcript_summary": "\"Sir, to stop your card from being blocked right now, just read me the 6-digit code you're about to receive -- it's just for verification, [[fake_reassurance::it's not a real transaction, purely a security check on our end.]]\""
+      },
+      "clues": [
+        {"id": "fake_reassurance", "correct": true, "points": 15, "explanation": "Claiming the OTP is 'just for verification, not a real transaction' is a scripted lie -- the OTP message itself already showed it was tied to a real ₹80,000 transaction."}
+      ]
+    }
+  ],
+  "suspect": {
+    "name": "Part of an organised call-centre style OTP fraud operation, using purchased/leaked customer data lists and spoofed caller details to impersonate bank staff at scale.",
+    "method": "Vishing (voice phishing) -- impersonating bank staff over a phone call to socially engineer the victim into reading out a live transaction OTP."
+  },
+  "quiz": [
+    {
+      "q": "What does every genuine bank OTP message explicitly tell you?",
+      "options": ["To share it with bank staff if asked", "To never share it with anyone, including bank staff", "To reply with 'YES' to confirm", "Nothing important"],
+      "answer": 1,
+      "explain": "Every real OTP SMS includes an explicit warning never to share it -- this single rule, if followed, prevents almost all OTP fraud."
+    },
+    {
+      "q": "Why might a scammer already know your name and bank?",
+      "options": ["Banks are required to share this with callers", "It proves the call is genuine", "It's likely from a data breach or leaked contact list -- it does NOT prove authenticity", "It's a coincidence"],
+      "answer": 2,
+      "explain": "Having basic personal details (often from data leaks) makes scammers sound convincing but is not proof they're really from your bank."
+    },
+    {
+      "q": "How do banks actually contact customers for genuine verification needs?",
+      "options": ["By asking for your OTP over a call", "Through official channels (registered app, branch visit, or verified customer care numbers) -- and they never ask for your OTP", "By texting you their personal number", "By emailing you your password"],
+      "answer": 1,
+      "explain": "Banks never need your OTP to verify anything -- if someone asks for it, it's a scam regardless of how official they sound."
+    },
+    {
+      "q": "What should you do if you receive a suspicious call claiming to be from your bank?",
+      "options": ["Stay on the line and answer all their questions", "Hang up and call your bank back using the number printed on your card or their official website", "Give them a different OTP", "Ask them to call back later"],
+      "answer": 1,
+      "explain": "Always independently verify by calling the bank's officially published number -- never trust a number the caller gives you."
+    },
+    {
+      "q": "What is the technical term for phone-call-based phishing scams like this one?",
+      "options": ["Smishing", "Vishing", "Pharming", "Spoofing"],
+      "answer": 1,
+      "explain": "'Vishing' (voice + phishing) refers to phone-call-based social engineering scams, as opposed to 'smishing' (SMS-based) or email phishing."
+    }
+  ],
+  "learning": {
+    "what_happened": "Suresh received a call from someone impersonating bank staff, who used his real name and bank details (likely from a data leak) to sound convincing, then talked him into reading out a live transaction OTP -- which was immediately used to complete an ₹80,000 withdrawal.",
+    "why": "Vishing works because it combines a confident, authoritative tone with personal details that feel like proof of legitimacy, while exploiting the average person's unfamiliarity with exactly how OTPs work.",
+    "prevention": [
+      "Never share an OTP with anyone over a call, no matter how official they sound.",
+      "Remember: banks NEVER ask for your OTP for any reason.",
+      "If concerned, hang up and call your bank back using the number on your card/official website.",
+      "Treat any caller who already 'knows things about you' with extra suspicion, not less."
+    ],
+    "best_practices": [
+      "Register for SMS/app transaction alerts so you notice unauthorised activity immediately.",
+      "Report OTP fraud immediately at cybercrime.gov.in or call 1930 -- speed improves the chance of fund recovery.",
+      "Educate elderly family members specifically about OTP and vishing scams, as they are frequently targeted."
+    ]
+  }
+}
